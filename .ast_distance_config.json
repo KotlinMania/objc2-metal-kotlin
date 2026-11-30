@@ -6,7 +6,7 @@
     "lang": "rust"
   },
   "target": {
-    "path": "src/commonMain/kotlin/io/github/kotlinmania/objc2metal",
+    "path": "src/common/commonMain/kotlin/io/github/kotlinmania/objc2metal",
     "lang": "kotlin"
   },
   "checks": {

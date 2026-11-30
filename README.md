@@ -54,13 +54,9 @@ dependencies {
 
 ### Targets
 
-- macOS arm64
-- Linux x64
-- Windows mingw-x64
-- iOS arm64 / simulator-arm64 (Swift export + XCFramework)
-- JS (browser + Node.js)
-- Wasm-JS (browser + Node.js)
-- Android (API 24+)
+- macOS arm64 (Swift Export + XCFramework)
+- iOS arm64 / simulator-arm64 (XCFramework)
+- tvOS arm64 / simulator-arm64 (XCFramework)
 
 ### Porting guidelines
 
