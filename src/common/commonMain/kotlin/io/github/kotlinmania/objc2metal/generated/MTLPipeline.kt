@@ -48,9 +48,13 @@ open class MTLPipelineBufferDescriptor :
     NSObjectProtocol {
     typealias Result = MTLPipelineBufferDescriptor
 
-    open fun mutability(): MTLMutability = MTLMutability.Default
+    private var _mutabilityBacking: MTLMutability = MTLMutability.Default
 
-    open fun setMutability(mutability: MTLMutability) {}
+    open fun mutability(): MTLMutability = _mutabilityBacking
+
+    open fun setMutability(mutability: MTLMutability) {
+        _mutabilityBacking = mutability
+    }
 
     override fun copy(): Any = this
 
@@ -67,13 +71,21 @@ open class MTLPipelineBufferDescriptor :
 open class MTLPipelineBufferDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLPipelineBufferDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(buffer_index: NSUInteger): MTLPipelineBufferDescriptor =
-        MTLPipelineBufferDescriptor()
+        _indexedElements.getOrPut(buffer_index) { MTLPipelineBufferDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         buffer: MTLPipelineBufferDescriptor?,
         buffer_index: NSUInteger,
-    ) {}
+    ) {
+        if (buffer == null) {
+            _indexedElements.remove(buffer_index)
+        } else {
+            _indexedElements[buffer_index] = buffer
+        }
+    }
 
     companion object {
         fun init(): MTLPipelineBufferDescriptorArray = MTLPipelineBufferDescriptorArray()

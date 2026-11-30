@@ -35,25 +35,45 @@ open class MTLFunctionDescriptor :
     NSObjectProtocol {
     typealias Result = MTLFunctionDescriptor
 
-    open fun name(): NSString? = null
+    private var _nameBacking: NSString? = null
 
-    open fun setName(name: NSString?) {}
+    open fun name(): NSString? = _nameBacking
 
-    open fun specializedName(): NSString? = null
+    open fun setName(name: NSString?) {
+        _nameBacking = name
+    }
 
-    open fun setSpecializedName(specialized_name: NSString?) {}
+    private var _specializedNameBacking: NSString? = null
 
-    open fun constantValues(): MTLFunctionConstantValues? = null
+    open fun specializedName(): NSString? = _specializedNameBacking
 
-    open fun setConstantValues(constant_values: MTLFunctionConstantValues?) {}
+    open fun setSpecializedName(specialized_name: NSString?) {
+        _specializedNameBacking = specialized_name
+    }
 
-    open fun options(): MTLFunctionOptions = MTLFunctionOptions.None
+    private var _constantValuesBacking: MTLFunctionConstantValues? = null
 
-    open fun setOptions(options: MTLFunctionOptions) {}
+    open fun constantValues(): MTLFunctionConstantValues? = _constantValuesBacking
 
-    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = null
+    open fun setConstantValues(constant_values: MTLFunctionConstantValues?) {
+        _constantValuesBacking = constant_values
+    }
 
-    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {}
+    private var _optionsBacking: MTLFunctionOptions = MTLFunctionOptions.None
+
+    open fun options(): MTLFunctionOptions = _optionsBacking
+
+    open fun setOptions(options: MTLFunctionOptions) {
+        _optionsBacking = options
+    }
+
+    private var _binaryArchivesBacking: NSArray<MTLBinaryArchive>? = null
+
+    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = _binaryArchivesBacking
+
+    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {
+        _binaryArchivesBacking = binary_archives
+    }
 
     override fun copy(): Any = this
 

@@ -74,10 +74,14 @@ data class MTLTextureSwizzleChannels(
 /**
  * Shared texture handle.
  */
-open class MTLSharedTextureHandle : NSObject() {
-    fun device(): MTLDevice = error("Unimplemented")
+open class MTLSharedTextureHandle(
+    private val backingDevice: MTLDevice? = null,
+    private val backingLabel: NSString? = null,
+) : NSObject() {
+    fun device(): MTLDevice =
+        backingDevice ?: requireNotNull(MTLCreateSystemDefaultDevice()) { "No Metal device available" }
 
-    fun label(): NSString? = null
+    fun label(): NSString? = backingLabel
 }
 
 /**

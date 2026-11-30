@@ -2,7 +2,6 @@
 package io.github.kotlinmania.objc2metal
 
 import io.github.kotlinmania.objc2foundation.NSArray
-import io.github.kotlinmania.objc2metal.generated.MTLCreateSystemDefaultDevice
 import io.github.kotlinmania.objc2metal.generated.MTLDevice
 
 /**
@@ -13,14 +12,11 @@ import io.github.kotlinmania.objc2metal.generated.MTLDevice
  * application based on whatever criteria it deems appropriate.
  *
  * On iOS, tvOS and visionOS, this API returns an array containing the same
- * device that MTLCreateSystemDefaultDevice would have returned, or an empty
- * array if it would have failed.
+ * device that [io.github.kotlinmania.objc2metal.generated.MTLCreateSystemDefaultDevice] would have returned,
+ * or an empty array if it would have failed.
  */
-fun MTLCopyAllDevices(): NSArray<MTLDevice> {
-    val device = MTLCreateSystemDefaultDevice()
-    return if (device != null) {
-        NSArray.fromSlice(listOf(device))
-    } else {
-        NSArray()
-    }
-}
+fun MTLCopyAllDevices(): NSArray<MTLDevice> = appleCopyAllDevices()
+
+internal expect fun appleCreateSystemDefaultDevice(): MTLDevice?
+
+internal expect fun appleCopyAllDevices(): NSArray<MTLDevice>

@@ -30,13 +30,21 @@ open class MTLAccelerationStructurePassSampleBufferAttachmentDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructurePassSampleBufferAttachmentDescriptor
 
-    open fun startOfEncoderSampleIndex(): NSUInteger = 0uL
+    private var _startOfEncoderSampleIndexBacking: NSUInteger = 0uL
 
-    open fun setStartOfEncoderSampleIndex(start_of_encoder_sample_index: NSUInteger) {}
+    open fun startOfEncoderSampleIndex(): NSUInteger = _startOfEncoderSampleIndexBacking
 
-    open fun endOfEncoderSampleIndex(): NSUInteger = 0uL
+    open fun setStartOfEncoderSampleIndex(start_of_encoder_sample_index: NSUInteger) {
+        _startOfEncoderSampleIndexBacking = start_of_encoder_sample_index
+    }
 
-    open fun setEndOfEncoderSampleIndex(end_of_encoder_sample_index: NSUInteger) {}
+    private var _endOfEncoderSampleIndexBacking: NSUInteger = 0uL
+
+    open fun endOfEncoderSampleIndex(): NSUInteger = _endOfEncoderSampleIndexBacking
+
+    open fun setEndOfEncoderSampleIndex(end_of_encoder_sample_index: NSUInteger) {
+        _endOfEncoderSampleIndexBacking = end_of_encoder_sample_index
+    }
 
     override fun copy(): Any = this
 
@@ -55,13 +63,21 @@ open class MTLAccelerationStructurePassSampleBufferAttachmentDescriptor :
 open class MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLAccelerationStructurePassSampleBufferAttachmentDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(attachment_index: NSUInteger): MTLAccelerationStructurePassSampleBufferAttachmentDescriptor =
-        MTLAccelerationStructurePassSampleBufferAttachmentDescriptor()
+        _indexedElements.getOrPut(attachment_index) { MTLAccelerationStructurePassSampleBufferAttachmentDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         attachment: MTLAccelerationStructurePassSampleBufferAttachmentDescriptor?,
         attachment_index: NSUInteger,
-    ) {}
+    ) {
+        if (attachment == null) {
+            _indexedElements.remove(attachment_index)
+        } else {
+            _indexedElements[attachment_index] = attachment
+        }
+    }
 
     companion object {
         fun init(): MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray =

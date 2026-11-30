@@ -16,9 +16,13 @@ open class MTLVisibleFunctionTableDescriptor :
     NSObjectProtocol {
     typealias Result = MTLVisibleFunctionTableDescriptor
 
-    open fun functionCount(): NSUInteger = 0uL
+    private var _functionCountBacking: NSUInteger = 0uL
 
-    open fun setFunctionCount(function_count: NSUInteger) {}
+    open fun functionCount(): NSUInteger = _functionCountBacking
+
+    open fun setFunctionCount(function_count: NSUInteger) {
+        _functionCountBacking = function_count
+    }
 
     override fun copy(): Any = this
 

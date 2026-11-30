@@ -29,10 +29,22 @@ data class MTLLogLevel(
 }
 
 /**
+ * Log handler block for Metal shader logging.
+ */
+fun interface MTLLogHandler {
+    operator fun invoke(
+        subSystem: NSString?,
+        category: NSString?,
+        logLevel: MTLLogLevel,
+        message: NSString,
+    )
+}
+
+/**
  * State of logging.
  */
 interface MTLLogState : NSObjectProtocol {
-    fun addLogHandler(block: (NSString?, NSString?, MTLLogLevel, NSString) -> Unit)
+    fun addLogHandler(block: MTLLogHandler)
 }
 
 /**
@@ -44,13 +56,21 @@ open class MTLLogStateDescriptor :
     NSObjectProtocol {
     typealias Result = MTLLogStateDescriptor
 
-    open fun level(): MTLLogLevel = MTLLogLevel.Undefined
+    private var _levelBacking: MTLLogLevel = MTLLogLevel.Undefined
 
-    open fun setLevel(level: MTLLogLevel) {}
+    open fun level(): MTLLogLevel = _levelBacking
 
-    open fun bufferSize(): NSInteger = 1024L
+    open fun setLevel(level: MTLLogLevel) {
+        _levelBacking = level
+    }
 
-    open fun setBufferSize(buffer_size: NSInteger) {}
+    private var _bufferSizeBacking: NSInteger = 1024L
+
+    open fun bufferSize(): NSInteger = _bufferSizeBacking
+
+    open fun setBufferSize(buffer_size: NSInteger) {
+        _bufferSizeBacking = buffer_size
+    }
 
     override fun copy(): Any = this
 

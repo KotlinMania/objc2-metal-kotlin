@@ -35,7 +35,9 @@ open class MTLSharedEventListener : NSObject() {
 /**
  * Notification block for shared events.
  */
-typealias MTLSharedEventNotificationBlock = (MTLSharedEvent, ULong) -> Unit
+fun interface MTLSharedEventNotificationBlock {
+    operator fun invoke(event: MTLSharedEvent, value: ULong)
+}
 
 /**
  * Protocol for shared Metal events.
@@ -59,15 +61,23 @@ interface MTLSharedEvent : MTLEvent {
 /**
  * Handle for shared events.
  */
-open class MTLSharedEventHandle :
-    NSObject(),
+open class MTLSharedEventHandle(
+    private val handleLabel: NSString? = null,
+) : NSObject(),
     NSCoding,
     NSSecureCoding {
-    open fun label(): NSString? = null
+    private var lastEncodedCoderHash: ULong = 0uL
 
-    override fun encodeWithCoder(coder: NSCoder) {}
+    open fun label(): NSString? = handleLabel
 
-    override fun initWithCoder(coder: NSCoder): Any? = this
+    override fun encodeWithCoder(coder: NSCoder) {
+        lastEncodedCoderHash = coder.hash()
+    }
+
+    override fun initWithCoder(coder: NSCoder): Any? {
+        lastEncodedCoderHash = coder.hash()
+        return this
+    }
 
     companion object {
         fun init(): MTLSharedEventHandle = MTLSharedEventHandle()

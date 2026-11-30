@@ -4,6 +4,8 @@ package io.github.kotlinmania.objc2metal.generated
 import io.github.kotlinmania.objc2foundation.NSRange
 import io.github.kotlinmania.objc2foundation.NSString
 import io.github.kotlinmania.objc2foundation.NSUInteger
+import io.github.kotlinmania.rustlang.core.ptr.MutPtr
+import io.github.kotlinmania.rustlang.core.ptr.nonnull.NonNull
 
 /**
  * A typeless allocation accessible by both the CPU and the GPU (MTLDevice)
@@ -11,6 +13,8 @@ import io.github.kotlinmania.objc2foundation.NSUInteger
  */
 interface MTLBuffer : MTLResource {
     fun length(): NSUInteger
+
+    fun contents(): NonNull = NonNull.newUnchecked(MutPtr(1L))
 
     fun didModifyRange(range: NSRange)
 

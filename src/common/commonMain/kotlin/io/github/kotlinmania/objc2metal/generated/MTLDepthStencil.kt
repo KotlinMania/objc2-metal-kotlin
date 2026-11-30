@@ -58,29 +58,53 @@ open class MTLStencilDescriptor :
     NSObjectProtocol {
     typealias Result = MTLStencilDescriptor
 
-    open fun stencilCompareFunction(): MTLCompareFunction = MTLCompareFunction.Always
+    private var _stencilCompareFunctionBacking: MTLCompareFunction = MTLCompareFunction.Always
 
-    open fun setStencilCompareFunction(stencil_compare_function: MTLCompareFunction) {}
+    open fun stencilCompareFunction(): MTLCompareFunction = _stencilCompareFunctionBacking
 
-    open fun stencilFailureOperation(): MTLStencilOperation = MTLStencilOperation.Keep
+    open fun setStencilCompareFunction(stencil_compare_function: MTLCompareFunction) {
+        _stencilCompareFunctionBacking = stencil_compare_function
+    }
 
-    open fun setStencilFailureOperation(stencil_failure_operation: MTLStencilOperation) {}
+    private var _stencilFailureOperationBacking: MTLStencilOperation = MTLStencilOperation.Keep
 
-    open fun depthFailureOperation(): MTLStencilOperation = MTLStencilOperation.Keep
+    open fun stencilFailureOperation(): MTLStencilOperation = _stencilFailureOperationBacking
 
-    open fun setDepthFailureOperation(depth_failure_operation: MTLStencilOperation) {}
+    open fun setStencilFailureOperation(stencil_failure_operation: MTLStencilOperation) {
+        _stencilFailureOperationBacking = stencil_failure_operation
+    }
 
-    open fun depthStencilPassOperation(): MTLStencilOperation = MTLStencilOperation.Keep
+    private var _depthFailureOperationBacking: MTLStencilOperation = MTLStencilOperation.Keep
 
-    open fun setDepthStencilPassOperation(depth_stencil_pass_operation: MTLStencilOperation) {}
+    open fun depthFailureOperation(): MTLStencilOperation = _depthFailureOperationBacking
 
-    open fun readMask(): UInt = 0u
+    open fun setDepthFailureOperation(depth_failure_operation: MTLStencilOperation) {
+        _depthFailureOperationBacking = depth_failure_operation
+    }
 
-    open fun setReadMask(read_mask: UInt) {}
+    private var _depthStencilPassOperationBacking: MTLStencilOperation = MTLStencilOperation.Keep
 
-    open fun writeMask(): UInt = 0u
+    open fun depthStencilPassOperation(): MTLStencilOperation = _depthStencilPassOperationBacking
 
-    open fun setWriteMask(write_mask: UInt) {}
+    open fun setDepthStencilPassOperation(depth_stencil_pass_operation: MTLStencilOperation) {
+        _depthStencilPassOperationBacking = depth_stencil_pass_operation
+    }
+
+    private var _readMaskBacking: UInt = 0u
+
+    open fun readMask(): UInt = _readMaskBacking
+
+    open fun setReadMask(read_mask: UInt) {
+        _readMaskBacking = read_mask
+    }
+
+    private var _writeMaskBacking: UInt = 0u
+
+    open fun writeMask(): UInt = _writeMaskBacking
+
+    open fun setWriteMask(write_mask: UInt) {
+        _writeMaskBacking = write_mask
+    }
 
     override fun copy(): Any = this
 
@@ -100,25 +124,45 @@ open class MTLDepthStencilDescriptor :
     NSObjectProtocol {
     typealias Result = MTLDepthStencilDescriptor
 
-    open fun depthCompareFunction(): MTLCompareFunction = MTLCompareFunction.Always
+    private var _depthCompareFunctionBacking: MTLCompareFunction = MTLCompareFunction.Always
 
-    open fun setDepthCompareFunction(depth_compare_function: MTLCompareFunction) {}
+    open fun depthCompareFunction(): MTLCompareFunction = _depthCompareFunctionBacking
 
-    open fun isDepthWriteEnabled(): Boolean = false
+    open fun setDepthCompareFunction(depth_compare_function: MTLCompareFunction) {
+        _depthCompareFunctionBacking = depth_compare_function
+    }
 
-    open fun setDepthWriteEnabled(depth_write_enabled: Boolean) {}
+    private var _isDepthWriteEnabledBacking: Boolean = false
 
-    open fun frontFaceStencil(): MTLStencilDescriptor = MTLStencilDescriptor()
+    open fun isDepthWriteEnabled(): Boolean = _isDepthWriteEnabledBacking
 
-    open fun setFrontFaceStencil(front_face_stencil: MTLStencilDescriptor?) {}
+    open fun setDepthWriteEnabled(depth_write_enabled: Boolean) {
+        _isDepthWriteEnabledBacking = depth_write_enabled
+    }
 
-    open fun backFaceStencil(): MTLStencilDescriptor = MTLStencilDescriptor()
+    private var _frontFaceStencilBacking: MTLStencilDescriptor = MTLStencilDescriptor()
 
-    open fun setBackFaceStencil(back_face_stencil: MTLStencilDescriptor?) {}
+    open fun frontFaceStencil(): MTLStencilDescriptor = _frontFaceStencilBacking
 
-    open fun label(): NSString? = null
+    open fun setFrontFaceStencil(front_face_stencil: MTLStencilDescriptor?) {
+        _frontFaceStencilBacking = front_face_stencil ?: MTLStencilDescriptor()
+    }
 
-    open fun setLabel(label: NSString?) {}
+    private var _backFaceStencilBacking: MTLStencilDescriptor = MTLStencilDescriptor()
+
+    open fun backFaceStencil(): MTLStencilDescriptor = _backFaceStencilBacking
+
+    open fun setBackFaceStencil(back_face_stencil: MTLStencilDescriptor?) {
+        _backFaceStencilBacking = back_face_stencil ?: MTLStencilDescriptor()
+    }
+
+    private var _labelBacking: NSString? = null
+
+    open fun label(): NSString? = _labelBacking
+
+    open fun setLabel(label: NSString?) {
+        _labelBacking = label
+    }
 
     override fun copy(): Any = this
 

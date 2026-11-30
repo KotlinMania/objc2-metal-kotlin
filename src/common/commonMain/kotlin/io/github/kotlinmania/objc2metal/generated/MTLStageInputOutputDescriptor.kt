@@ -116,17 +116,29 @@ open class MTLBufferLayoutDescriptor :
     NSObjectProtocol {
     typealias Result = MTLBufferLayoutDescriptor
 
-    open fun stride(): NSUInteger = 0uL
+    private var _strideBacking: NSUInteger = 0uL
 
-    open fun setStride(stride: NSUInteger) {}
+    open fun stride(): NSUInteger = _strideBacking
 
-    open fun stepFunction(): MTLStepFunction = MTLStepFunction.Constant
+    open fun setStride(stride: NSUInteger) {
+        _strideBacking = stride
+    }
 
-    open fun setStepFunction(step_function: MTLStepFunction) {}
+    private var _stepFunctionBacking: MTLStepFunction = MTLStepFunction.Constant
 
-    open fun stepRate(): NSUInteger = 1uL
+    open fun stepFunction(): MTLStepFunction = _stepFunctionBacking
 
-    open fun setStepRate(step_rate: NSUInteger) {}
+    open fun setStepFunction(step_function: MTLStepFunction) {
+        _stepFunctionBacking = step_function
+    }
+
+    private var _stepRateBacking: NSUInteger = 1uL
+
+    open fun stepRate(): NSUInteger = _stepRateBacking
+
+    open fun setStepRate(step_rate: NSUInteger) {
+        _stepRateBacking = step_rate
+    }
 
     override fun copy(): Any = this
 
@@ -145,13 +157,21 @@ open class MTLBufferLayoutDescriptor :
 open class MTLBufferLayoutDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLBufferLayoutDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(index: NSUInteger): MTLBufferLayoutDescriptor =
-        MTLBufferLayoutDescriptor()
+        _indexedElements.getOrPut(index) { MTLBufferLayoutDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         buffer_desc: MTLBufferLayoutDescriptor?,
         index: NSUInteger,
-    ) {}
+    ) {
+        if (buffer_desc == null) {
+            _indexedElements.remove(index)
+        } else {
+            _indexedElements[index] = buffer_desc
+        }
+    }
 
     companion object {
         fun init(): MTLBufferLayoutDescriptorArray = MTLBufferLayoutDescriptorArray()
@@ -169,17 +189,29 @@ open class MTLAttributeDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAttributeDescriptor
 
-    open fun format(): MTLAttributeFormat = MTLAttributeFormat.Invalid
+    private var _formatBacking: MTLAttributeFormat = MTLAttributeFormat.Invalid
 
-    open fun setFormat(format: MTLAttributeFormat) {}
+    open fun format(): MTLAttributeFormat = _formatBacking
 
-    open fun offset(): NSUInteger = 0uL
+    open fun setFormat(format: MTLAttributeFormat) {
+        _formatBacking = format
+    }
 
-    open fun setOffset(offset: NSUInteger) {}
+    private var _offsetBacking: NSUInteger = 0uL
 
-    open fun bufferIndex(): NSUInteger = 0uL
+    open fun offset(): NSUInteger = _offsetBacking
 
-    open fun setBufferIndex(buffer_index: NSUInteger) {}
+    open fun setOffset(offset: NSUInteger) {
+        _offsetBacking = offset
+    }
+
+    private var _bufferIndexBacking: NSUInteger = 0uL
+
+    open fun bufferIndex(): NSUInteger = _bufferIndexBacking
+
+    open fun setBufferIndex(buffer_index: NSUInteger) {
+        _bufferIndexBacking = buffer_index
+    }
 
     override fun copy(): Any = this
 
@@ -198,13 +230,21 @@ open class MTLAttributeDescriptor :
 open class MTLAttributeDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLAttributeDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(index: NSUInteger): MTLAttributeDescriptor =
-        MTLAttributeDescriptor()
+        _indexedElements.getOrPut(index) { MTLAttributeDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         attribute_desc: MTLAttributeDescriptor?,
         index: NSUInteger,
-    ) {}
+    ) {
+        if (attribute_desc == null) {
+            _indexedElements.remove(index)
+        } else {
+            _indexedElements[index] = attribute_desc
+        }
+    }
 
     companion object {
         fun init(): MTLAttributeDescriptorArray = MTLAttributeDescriptorArray()
@@ -226,13 +266,21 @@ open class MTLStageInputOutputDescriptor :
 
     open fun attributes(): MTLAttributeDescriptorArray = MTLAttributeDescriptorArray()
 
-    open fun indexType(): MTLIndexType = MTLIndexType.UInt16
+    private var _indexTypeBacking: MTLIndexType = MTLIndexType.UInt16
 
-    open fun setIndexType(index_type: MTLIndexType) {}
+    open fun indexType(): MTLIndexType = _indexTypeBacking
 
-    open fun indexBufferIndex(): NSUInteger = 0uL
+    open fun setIndexType(index_type: MTLIndexType) {
+        _indexTypeBacking = index_type
+    }
 
-    open fun setIndexBufferIndex(index_buffer_index: NSUInteger) {}
+    private var _indexBufferIndexBacking: NSUInteger = 0uL
+
+    open fun indexBufferIndex(): NSUInteger = _indexBufferIndexBacking
+
+    open fun setIndexBufferIndex(index_buffer_index: NSUInteger) {
+        _indexBufferIndexBacking = index_buffer_index
+    }
 
     open fun reset() {}
 

@@ -10,7 +10,7 @@ import io.github.kotlinmania.objc2foundation.NSObjectProtocol
 import io.github.kotlinmania.objc2foundation.NSString
 import io.github.kotlinmania.objc2foundation.NSUInteger
 
-typealias MTLAutoreleasedArgument = Any
+typealias MTLAutoreleasedArgument = MTLArgument
 
 data class MTLPatchType(
     val rawValue: NSUInteger,
@@ -170,61 +170,117 @@ open class MTLCompileOptions :
     NSObjectProtocol {
     typealias Result = MTLCompileOptions
 
-    open fun preprocessorMacros(): NSDictionary<NSString, NSObject>? = null
+    private var _preprocessorMacrosBacking: NSDictionary<NSString, NSObject>? = null
 
-    open fun setPreprocessorMacros(preprocessor_macros: NSDictionary<NSString, NSObject>?) {}
+    open fun preprocessorMacros(): NSDictionary<NSString, NSObject>? = _preprocessorMacrosBacking
 
-    open fun fastMathEnabled(): Boolean = false
+    open fun setPreprocessorMacros(preprocessor_macros: NSDictionary<NSString, NSObject>?) {
+        _preprocessorMacrosBacking = preprocessor_macros
+    }
 
-    open fun setFastMathEnabled(fast_math_enabled: Boolean) {}
+    private var _fastMathEnabledBacking: Boolean = false
 
-    open fun mathMode(): MTLMathMode = MTLMathMode.Safe
+    open fun fastMathEnabled(): Boolean = _fastMathEnabledBacking
 
-    open fun setMathMode(math_mode: MTLMathMode) {}
+    open fun setFastMathEnabled(fast_math_enabled: Boolean) {
+        _fastMathEnabledBacking = fast_math_enabled
+    }
 
-    open fun mathFloatingPointFunctions(): MTLMathFloatingPointFunctions = MTLMathFloatingPointFunctions.Fast
+    private var _mathModeBacking: MTLMathMode = MTLMathMode.Safe
 
-    open fun setMathFloatingPointFunctions(math_floating_point_functions: MTLMathFloatingPointFunctions) {}
+    open fun mathMode(): MTLMathMode = _mathModeBacking
 
-    open fun languageVersion(): MTLLanguageVersion = MTLLanguageVersion.Version3_0
+    open fun setMathMode(math_mode: MTLMathMode) {
+        _mathModeBacking = math_mode
+    }
 
-    open fun setLanguageVersion(language_version: MTLLanguageVersion) {}
+    private var _mathFloatingPointFunctionsBacking: MTLMathFloatingPointFunctions = MTLMathFloatingPointFunctions.Fast
 
-    open fun libraryType(): MTLLibraryType = MTLLibraryType.Executable
+    open fun mathFloatingPointFunctions(): MTLMathFloatingPointFunctions = _mathFloatingPointFunctionsBacking
 
-    open fun setLibraryType(library_type: MTLLibraryType) {}
+    open fun setMathFloatingPointFunctions(math_floating_point_functions: MTLMathFloatingPointFunctions) {
+        _mathFloatingPointFunctionsBacking = math_floating_point_functions
+    }
 
-    open fun installName(): NSString? = null
+    private var _languageVersionBacking: MTLLanguageVersion = MTLLanguageVersion.Version3_0
 
-    open fun setInstallName(install_name: NSString?) {}
+    open fun languageVersion(): MTLLanguageVersion = _languageVersionBacking
 
-    open fun libraries(): NSArray<MTLDynamicLibrary>? = null
+    open fun setLanguageVersion(language_version: MTLLanguageVersion) {
+        _languageVersionBacking = language_version
+    }
 
-    open fun setLibraries(libraries: NSArray<MTLDynamicLibrary>?) {}
+    private var _libraryTypeBacking: MTLLibraryType = MTLLibraryType.Executable
 
-    open fun preserveInvariance(): Boolean = false
+    open fun libraryType(): MTLLibraryType = _libraryTypeBacking
 
-    open fun setPreserveInvariance(preserve_invariance: Boolean) {}
+    open fun setLibraryType(library_type: MTLLibraryType) {
+        _libraryTypeBacking = library_type
+    }
 
-    open fun optimizationLevel(): MTLLibraryOptimizationLevel = MTLLibraryOptimizationLevel.Default
+    private var _installNameBacking: NSString? = null
 
-    open fun setOptimizationLevel(optimization_level: MTLLibraryOptimizationLevel) {}
+    open fun installName(): NSString? = _installNameBacking
 
-    open fun compileSymbolVisibility(): MTLCompileSymbolVisibility = MTLCompileSymbolVisibility.Default
+    open fun setInstallName(install_name: NSString?) {
+        _installNameBacking = install_name
+    }
 
-    open fun setCompileSymbolVisibility(compile_symbol_visibility: MTLCompileSymbolVisibility) {}
+    private var _librariesBacking: NSArray<MTLDynamicLibrary>? = null
 
-    open fun allowReferencingUndefinedSymbols(): Boolean = false
+    open fun libraries(): NSArray<MTLDynamicLibrary>? = _librariesBacking
 
-    open fun setAllowReferencingUndefinedSymbols(allow_referencing_undefined_symbols: Boolean) {}
+    open fun setLibraries(libraries: NSArray<MTLDynamicLibrary>?) {
+        _librariesBacking = libraries
+    }
 
-    open fun maxTotalThreadsPerThreadgroup(): NSUInteger = 0uL
+    private var _preserveInvarianceBacking: Boolean = false
 
-    open fun setMaxTotalThreadsPerThreadgroup(max_total_threads_per_threadgroup: NSUInteger) {}
+    open fun preserveInvariance(): Boolean = _preserveInvarianceBacking
 
-    open fun enableLogging(): Boolean = false
+    open fun setPreserveInvariance(preserve_invariance: Boolean) {
+        _preserveInvarianceBacking = preserve_invariance
+    }
 
-    open fun setEnableLogging(enable_logging: Boolean) {}
+    private var _optimizationLevelBacking: MTLLibraryOptimizationLevel = MTLLibraryOptimizationLevel.Default
+
+    open fun optimizationLevel(): MTLLibraryOptimizationLevel = _optimizationLevelBacking
+
+    open fun setOptimizationLevel(optimization_level: MTLLibraryOptimizationLevel) {
+        _optimizationLevelBacking = optimization_level
+    }
+
+    private var _compileSymbolVisibilityBacking: MTLCompileSymbolVisibility = MTLCompileSymbolVisibility.Default
+
+    open fun compileSymbolVisibility(): MTLCompileSymbolVisibility = _compileSymbolVisibilityBacking
+
+    open fun setCompileSymbolVisibility(compile_symbol_visibility: MTLCompileSymbolVisibility) {
+        _compileSymbolVisibilityBacking = compile_symbol_visibility
+    }
+
+    private var _allowReferencingUndefinedSymbolsBacking: Boolean = false
+
+    open fun allowReferencingUndefinedSymbols(): Boolean = _allowReferencingUndefinedSymbolsBacking
+
+    open fun setAllowReferencingUndefinedSymbols(allow_referencing_undefined_symbols: Boolean) {
+        _allowReferencingUndefinedSymbolsBacking = allow_referencing_undefined_symbols
+    }
+
+    private var _maxTotalThreadsPerThreadgroupBacking: NSUInteger = 0uL
+
+    open fun maxTotalThreadsPerThreadgroup(): NSUInteger = _maxTotalThreadsPerThreadgroupBacking
+
+    open fun setMaxTotalThreadsPerThreadgroup(max_total_threads_per_threadgroup: NSUInteger) {
+        _maxTotalThreadsPerThreadgroupBacking = max_total_threads_per_threadgroup
+    }
+
+    private var _enableLoggingBacking: Boolean = false
+
+    open fun enableLogging(): Boolean = _enableLoggingBacking
+
+    open fun setEnableLogging(enable_logging: Boolean) {
+        _enableLoggingBacking = enable_logging
+    }
 
     override fun copy(): Any = this
 

@@ -15,17 +15,29 @@ open class MTLBlitPassSampleBufferAttachmentDescriptor :
     NSObjectProtocol {
     typealias Result = MTLBlitPassSampleBufferAttachmentDescriptor
 
-    open fun sampleBuffer(): MTLCounterSampleBuffer? = null
+    private var _sampleBufferBacking: MTLCounterSampleBuffer? = null
 
-    open fun setSampleBuffer(sample_buffer: MTLCounterSampleBuffer?) {}
+    open fun sampleBuffer(): MTLCounterSampleBuffer? = _sampleBufferBacking
 
-    open fun startOfEncoderSampleIndex(): NSUInteger = 0uL
+    open fun setSampleBuffer(sample_buffer: MTLCounterSampleBuffer?) {
+        _sampleBufferBacking = sample_buffer
+    }
 
-    open fun setStartOfEncoderSampleIndex(start_of_encoder_sample_index: NSUInteger) {}
+    private var _startOfEncoderSampleIndexBacking: NSUInteger = 0uL
 
-    open fun endOfEncoderSampleIndex(): NSUInteger = 0uL
+    open fun startOfEncoderSampleIndex(): NSUInteger = _startOfEncoderSampleIndexBacking
 
-    open fun setEndOfEncoderSampleIndex(end_of_encoder_sample_index: NSUInteger) {}
+    open fun setStartOfEncoderSampleIndex(start_of_encoder_sample_index: NSUInteger) {
+        _startOfEncoderSampleIndexBacking = start_of_encoder_sample_index
+    }
+
+    private var _endOfEncoderSampleIndexBacking: NSUInteger = 0uL
+
+    open fun endOfEncoderSampleIndex(): NSUInteger = _endOfEncoderSampleIndexBacking
+
+    open fun setEndOfEncoderSampleIndex(end_of_encoder_sample_index: NSUInteger) {
+        _endOfEncoderSampleIndexBacking = end_of_encoder_sample_index
+    }
 
     override fun copy(): Any = this
 
@@ -44,13 +56,21 @@ open class MTLBlitPassSampleBufferAttachmentDescriptor :
 open class MTLBlitPassSampleBufferAttachmentDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLBlitPassSampleBufferAttachmentDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(attachment_index: NSUInteger): MTLBlitPassSampleBufferAttachmentDescriptor =
-        MTLBlitPassSampleBufferAttachmentDescriptor()
+        _indexedElements.getOrPut(attachment_index) { MTLBlitPassSampleBufferAttachmentDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         attachment: MTLBlitPassSampleBufferAttachmentDescriptor?,
         attachment_index: NSUInteger,
-    ) {}
+    ) {
+        if (attachment == null) {
+            _indexedElements.remove(attachment_index)
+        } else {
+            _indexedElements[attachment_index] = attachment
+        }
+    }
 
     companion object {
         fun init(): MTLBlitPassSampleBufferAttachmentDescriptorArray = MTLBlitPassSampleBufferAttachmentDescriptorArray()

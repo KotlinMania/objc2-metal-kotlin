@@ -102,17 +102,29 @@ open class MTLVertexBufferLayoutDescriptor :
     NSObjectProtocol {
     typealias Result = MTLVertexBufferLayoutDescriptor
 
-    open fun stride(): NSUInteger = 0uL
+    private var _strideBacking: NSUInteger = 0uL
 
-    open fun setStride(stride: NSUInteger) {}
+    open fun stride(): NSUInteger = _strideBacking
 
-    open fun stepFunction(): MTLVertexStepFunction = MTLVertexStepFunction.PerVertex
+    open fun setStride(stride: NSUInteger) {
+        _strideBacking = stride
+    }
 
-    open fun setStepFunction(step_function: MTLVertexStepFunction) {}
+    private var _stepFunctionBacking: MTLVertexStepFunction = MTLVertexStepFunction.PerVertex
 
-    open fun stepRate(): NSUInteger = 1uL
+    open fun stepFunction(): MTLVertexStepFunction = _stepFunctionBacking
 
-    open fun setStepRate(step_rate: NSUInteger) {}
+    open fun setStepFunction(step_function: MTLVertexStepFunction) {
+        _stepFunctionBacking = step_function
+    }
+
+    private var _stepRateBacking: NSUInteger = 1uL
+
+    open fun stepRate(): NSUInteger = _stepRateBacking
+
+    open fun setStepRate(step_rate: NSUInteger) {
+        _stepRateBacking = step_rate
+    }
 
     override fun copy(): Any = this
 
@@ -131,13 +143,21 @@ open class MTLVertexBufferLayoutDescriptor :
 open class MTLVertexBufferLayoutDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLVertexBufferLayoutDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(index: NSUInteger): MTLVertexBufferLayoutDescriptor =
-        MTLVertexBufferLayoutDescriptor()
+        _indexedElements.getOrPut(index) { MTLVertexBufferLayoutDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         buffer_desc: MTLVertexBufferLayoutDescriptor?,
         index: NSUInteger,
-    ) {}
+    ) {
+        if (buffer_desc == null) {
+            _indexedElements.remove(index)
+        } else {
+            _indexedElements[index] = buffer_desc
+        }
+    }
 
     companion object {
         fun init(): MTLVertexBufferLayoutDescriptorArray = MTLVertexBufferLayoutDescriptorArray()
@@ -155,17 +175,29 @@ open class MTLVertexAttributeDescriptor :
     NSObjectProtocol {
     typealias Result = MTLVertexAttributeDescriptor
 
-    open fun format(): MTLVertexFormat = MTLVertexFormat.Invalid
+    private var _formatBacking: MTLVertexFormat = MTLVertexFormat.Invalid
 
-    open fun setFormat(format: MTLVertexFormat) {}
+    open fun format(): MTLVertexFormat = _formatBacking
 
-    open fun offset(): NSUInteger = 0uL
+    open fun setFormat(format: MTLVertexFormat) {
+        _formatBacking = format
+    }
 
-    open fun setOffset(offset: NSUInteger) {}
+    private var _offsetBacking: NSUInteger = 0uL
 
-    open fun bufferIndex(): NSUInteger = 0uL
+    open fun offset(): NSUInteger = _offsetBacking
 
-    open fun setBufferIndex(buffer_index: NSUInteger) {}
+    open fun setOffset(offset: NSUInteger) {
+        _offsetBacking = offset
+    }
+
+    private var _bufferIndexBacking: NSUInteger = 0uL
+
+    open fun bufferIndex(): NSUInteger = _bufferIndexBacking
+
+    open fun setBufferIndex(buffer_index: NSUInteger) {
+        _bufferIndexBacking = buffer_index
+    }
 
     override fun copy(): Any = this
 
@@ -184,13 +216,21 @@ open class MTLVertexAttributeDescriptor :
 open class MTLVertexAttributeDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLVertexAttributeDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(index: NSUInteger): MTLVertexAttributeDescriptor =
-        MTLVertexAttributeDescriptor()
+        _indexedElements.getOrPut(index) { MTLVertexAttributeDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         attribute_desc: MTLVertexAttributeDescriptor?,
         index: NSUInteger,
-    ) {}
+    ) {
+        if (attribute_desc == null) {
+            _indexedElements.remove(index)
+        } else {
+            _indexedElements[index] = attribute_desc
+        }
+    }
 
     companion object {
         fun init(): MTLVertexAttributeDescriptorArray = MTLVertexAttributeDescriptorArray()

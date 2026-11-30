@@ -98,7 +98,9 @@ data class MTLDispatchType(
 /**
  * Callback handler for command buffer status changes.
  */
-typealias MTLCommandBufferHandler = (MTLCommandBuffer) -> Unit
+fun interface MTLCommandBufferHandler {
+    operator fun invoke(buffer: MTLCommandBuffer)
+}
 
 /**
  * Descriptor for configuring command buffers.

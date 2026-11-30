@@ -9,13 +9,32 @@ import io.github.kotlinmania.objc2foundation.NSUInteger
 open class MTLFunctionConstantValues : NSObject() {
     typealias Result = MTLFunctionConstantValues
 
-    open fun setConstantValue(value: Any, type: MTLDataType, atIndex: NSUInteger) {}
+    private data class ConstantEntry(
+        val value: Any,
+        val type: MTLDataType,
+    )
 
-    open fun setConstantValues(values: Any, type: MTLDataType, withRange: NSRange) {}
+    private val indexedValues: MutableMap<NSUInteger, ConstantEntry> = mutableMapOf()
+    private val rangedValues: MutableMap<NSRange, ConstantEntry> = mutableMapOf()
+    private val namedValues: MutableMap<NSString, ConstantEntry> = mutableMapOf()
 
-    open fun setConstantValue(value: Any, type: MTLDataType, withName: NSString) {}
+    open fun setConstantValue(value: Any, type: MTLDataType, atIndex: NSUInteger) {
+        indexedValues[atIndex] = ConstantEntry(value, type)
+    }
 
-    open fun reset() {}
+    open fun setConstantValues(values: Any, type: MTLDataType, withRange: NSRange) {
+        rangedValues[withRange] = ConstantEntry(values, type)
+    }
+
+    open fun setConstantValue(value: Any, type: MTLDataType, withName: NSString) {
+        namedValues[withName] = ConstantEntry(value, type)
+    }
+
+    open fun reset() {
+        indexedValues.clear()
+        rangedValues.clear()
+        namedValues.clear()
+    }
 
     companion object {
         fun defaultRetained(): MTLFunctionConstantValues = MTLFunctionConstantValues()

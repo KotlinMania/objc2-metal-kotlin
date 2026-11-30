@@ -104,25 +104,45 @@ open class MTLIOCommandQueueDescriptor :
     NSObjectProtocol {
     typealias Result = MTLIOCommandQueueDescriptor
 
-    open fun maxCommandBufferCount(): NSUInteger = 0uL
+    private var _maxCommandBufferCountBacking: NSUInteger = 0uL
 
-    open fun setMaxCommandBufferCount(max_command_buffer_count: NSUInteger) {}
+    open fun maxCommandBufferCount(): NSUInteger = _maxCommandBufferCountBacking
 
-    open fun priority(): MTLIOPriority = MTLIOPriority.Normal
+    open fun setMaxCommandBufferCount(max_command_buffer_count: NSUInteger) {
+        _maxCommandBufferCountBacking = max_command_buffer_count
+    }
 
-    open fun setPriority(priority: MTLIOPriority) {}
+    private var _priorityBacking: MTLIOPriority = MTLIOPriority.Normal
 
-    open fun type(): MTLIOCommandQueueType = MTLIOCommandQueueType.Concurrent
+    open fun priority(): MTLIOPriority = _priorityBacking
 
-    open fun setType(type: MTLIOCommandQueueType) {}
+    open fun setPriority(priority: MTLIOPriority) {
+        _priorityBacking = priority
+    }
 
-    open fun maxCommandsInFlight(): NSUInteger = 0uL
+    private var _typeBacking: MTLIOCommandQueueType = MTLIOCommandQueueType.Concurrent
 
-    open fun setMaxCommandsInFlight(max_commands_in_flight: NSUInteger) {}
+    open fun type(): MTLIOCommandQueueType = _typeBacking
 
-    open fun scratchBufferAllocator(): MTLIOScratchBufferAllocator? = null
+    open fun setType(type: MTLIOCommandQueueType) {
+        _typeBacking = type
+    }
 
-    open fun setScratchBufferAllocator(scratch_buffer_allocator: MTLIOScratchBufferAllocator?) {}
+    private var _maxCommandsInFlightBacking: NSUInteger = 0uL
+
+    open fun maxCommandsInFlight(): NSUInteger = _maxCommandsInFlightBacking
+
+    open fun setMaxCommandsInFlight(max_commands_in_flight: NSUInteger) {
+        _maxCommandsInFlightBacking = max_commands_in_flight
+    }
+
+    private var _scratchBufferAllocatorBacking: MTLIOScratchBufferAllocator? = null
+
+    open fun scratchBufferAllocator(): MTLIOScratchBufferAllocator? = _scratchBufferAllocatorBacking
+
+    open fun setScratchBufferAllocator(scratch_buffer_allocator: MTLIOScratchBufferAllocator?) {
+        _scratchBufferAllocatorBacking = scratch_buffer_allocator
+    }
 
     override fun copy(): Any = this
 

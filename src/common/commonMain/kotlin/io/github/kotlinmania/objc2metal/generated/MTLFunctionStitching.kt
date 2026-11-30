@@ -57,9 +57,13 @@ open class MTLFunctionStitchingInputNode :
     MTLFunctionStitchingNode {
     typealias Result = MTLFunctionStitchingInputNode
 
-    open fun argumentIndex(): NSUInteger = 0uL
+    private var _argumentIndexBacking: NSUInteger = 0uL
 
-    open fun setArgumentIndex(argument_index: NSUInteger) {}
+    open fun argumentIndex(): NSUInteger = _argumentIndexBacking
+
+    open fun setArgumentIndex(argument_index: NSUInteger) {
+        _argumentIndexBacking = argument_index
+    }
 
     override fun copy(): Any = this
 
@@ -80,17 +84,29 @@ open class MTLFunctionStitchingFunctionNode :
     MTLFunctionStitchingNode {
     typealias Result = MTLFunctionStitchingFunctionNode
 
-    open fun name(): NSString = NSString("")
+    private var _nameBacking: NSString = NSString("")
 
-    open fun setName(name: NSString) {}
+    open fun name(): NSString = _nameBacking
 
-    open fun arguments(): NSArray<MTLFunctionStitchingNode> = NSArray()
+    open fun setName(name: NSString) {
+        _nameBacking = name
+    }
 
-    open fun setArguments(arguments: NSArray<MTLFunctionStitchingNode>) {}
+    private var _argumentsBacking: NSArray<MTLFunctionStitchingNode> = NSArray()
 
-    open fun controlDependencies(): NSArray<MTLFunctionStitchingFunctionNode> = NSArray()
+    open fun arguments(): NSArray<MTLFunctionStitchingNode> = _argumentsBacking
 
-    open fun setControlDependencies(control_dependencies: NSArray<MTLFunctionStitchingFunctionNode>) {}
+    open fun setArguments(arguments: NSArray<MTLFunctionStitchingNode>) {
+        _argumentsBacking = arguments
+    }
+
+    private var _controlDependenciesBacking: NSArray<MTLFunctionStitchingFunctionNode> = NSArray()
+
+    open fun controlDependencies(): NSArray<MTLFunctionStitchingFunctionNode> = _controlDependenciesBacking
+
+    open fun setControlDependencies(control_dependencies: NSArray<MTLFunctionStitchingFunctionNode>) {
+        _controlDependenciesBacking = control_dependencies
+    }
 
     override fun copy(): Any = this
 
@@ -116,21 +132,37 @@ open class MTLFunctionStitchingGraph :
     NSObjectProtocol {
     typealias Result = MTLFunctionStitchingGraph
 
-    open fun functionName(): NSString = NSString("")
+    private var _functionNameBacking: NSString = NSString("")
 
-    open fun setFunctionName(function_name: NSString) {}
+    open fun functionName(): NSString = _functionNameBacking
 
-    open fun nodes(): NSArray<MTLFunctionStitchingFunctionNode> = NSArray()
+    open fun setFunctionName(function_name: NSString) {
+        _functionNameBacking = function_name
+    }
 
-    open fun setNodes(nodes: NSArray<MTLFunctionStitchingFunctionNode>) {}
+    private var _nodesBacking: NSArray<MTLFunctionStitchingFunctionNode> = NSArray()
 
-    open fun outputNode(): MTLFunctionStitchingFunctionNode? = null
+    open fun nodes(): NSArray<MTLFunctionStitchingFunctionNode> = _nodesBacking
 
-    open fun setOutputNode(output_node: MTLFunctionStitchingFunctionNode?) {}
+    open fun setNodes(nodes: NSArray<MTLFunctionStitchingFunctionNode>) {
+        _nodesBacking = nodes
+    }
 
-    open fun attributes(): NSArray<MTLFunctionStitchingAttribute> = NSArray()
+    private var _outputNodeBacking: MTLFunctionStitchingFunctionNode? = null
 
-    open fun setAttributes(attributes: NSArray<MTLFunctionStitchingAttribute>) {}
+    open fun outputNode(): MTLFunctionStitchingFunctionNode? = _outputNodeBacking
+
+    open fun setOutputNode(output_node: MTLFunctionStitchingFunctionNode?) {
+        _outputNodeBacking = output_node
+    }
+
+    private var _attributesBacking: NSArray<MTLFunctionStitchingAttribute> = NSArray()
+
+    open fun attributes(): NSArray<MTLFunctionStitchingAttribute> = _attributesBacking
+
+    open fun setAttributes(attributes: NSArray<MTLFunctionStitchingAttribute>) {
+        _attributesBacking = attributes
+    }
 
     override fun copy(): Any = this
 
@@ -157,21 +189,37 @@ open class MTLStitchedLibraryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLStitchedLibraryDescriptor
 
-    open fun functionGraphs(): NSArray<MTLFunctionStitchingGraph> = NSArray()
+    private var _functionGraphsBacking: NSArray<MTLFunctionStitchingGraph> = NSArray()
 
-    open fun setFunctionGraphs(function_graphs: NSArray<MTLFunctionStitchingGraph>) {}
+    open fun functionGraphs(): NSArray<MTLFunctionStitchingGraph> = _functionGraphsBacking
 
-    open fun functions(): NSArray<MTLFunction> = NSArray()
+    open fun setFunctionGraphs(function_graphs: NSArray<MTLFunctionStitchingGraph>) {
+        _functionGraphsBacking = function_graphs
+    }
 
-    open fun setFunctions(functions: NSArray<MTLFunction>) {}
+    private var _functionsBacking: NSArray<MTLFunction> = NSArray()
 
-    open fun binaryArchives(): NSArray<MTLBinaryArchive> = NSArray()
+    open fun functions(): NSArray<MTLFunction> = _functionsBacking
 
-    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>) {}
+    open fun setFunctions(functions: NSArray<MTLFunction>) {
+        _functionsBacking = functions
+    }
 
-    open fun options(): MTLStitchedLibraryOptions = MTLStitchedLibraryOptions.None
+    private var _binaryArchivesBacking: NSArray<MTLBinaryArchive> = NSArray()
 
-    open fun setOptions(options: MTLStitchedLibraryOptions) {}
+    open fun binaryArchives(): NSArray<MTLBinaryArchive> = _binaryArchivesBacking
+
+    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>) {
+        _binaryArchivesBacking = binary_archives
+    }
+
+    private var _optionsBacking: MTLStitchedLibraryOptions = MTLStitchedLibraryOptions.None
+
+    open fun options(): MTLStitchedLibraryOptions = _optionsBacking
+
+    open fun setOptions(options: MTLStitchedLibraryOptions) {
+        _optionsBacking = options
+    }
 
     override fun copy(): Any = this
 

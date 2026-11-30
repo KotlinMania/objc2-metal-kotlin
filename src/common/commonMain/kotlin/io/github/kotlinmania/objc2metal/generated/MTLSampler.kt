@@ -82,65 +82,125 @@ open class MTLSamplerDescriptor :
     NSObjectProtocol {
     typealias Result = MTLSamplerDescriptor
 
-    open fun minFilter(): MTLSamplerMinMagFilter = MTLSamplerMinMagFilter.Nearest
+    private var _minFilterBacking: MTLSamplerMinMagFilter = MTLSamplerMinMagFilter.Nearest
 
-    open fun setMinFilter(min_filter: MTLSamplerMinMagFilter) {}
+    open fun minFilter(): MTLSamplerMinMagFilter = _minFilterBacking
 
-    open fun magFilter(): MTLSamplerMinMagFilter = MTLSamplerMinMagFilter.Nearest
+    open fun setMinFilter(min_filter: MTLSamplerMinMagFilter) {
+        _minFilterBacking = min_filter
+    }
 
-    open fun setMagFilter(mag_filter: MTLSamplerMinMagFilter) {}
+    private var _magFilterBacking: MTLSamplerMinMagFilter = MTLSamplerMinMagFilter.Nearest
 
-    open fun mipFilter(): MTLSamplerMipFilter = MTLSamplerMipFilter.NotMipmapped
+    open fun magFilter(): MTLSamplerMinMagFilter = _magFilterBacking
 
-    open fun setMipFilter(mip_filter: MTLSamplerMipFilter) {}
+    open fun setMagFilter(mag_filter: MTLSamplerMinMagFilter) {
+        _magFilterBacking = mag_filter
+    }
 
-    open fun maxAnisotropy(): NSUInteger = 1uL
+    private var _mipFilterBacking: MTLSamplerMipFilter = MTLSamplerMipFilter.NotMipmapped
 
-    open fun setMaxAnisotropy(max_anisotropy: NSUInteger) {}
+    open fun mipFilter(): MTLSamplerMipFilter = _mipFilterBacking
 
-    open fun sAddressMode(): MTLSamplerAddressMode = MTLSamplerAddressMode.ClampToEdge
+    open fun setMipFilter(mip_filter: MTLSamplerMipFilter) {
+        _mipFilterBacking = mip_filter
+    }
 
-    open fun setSAddressMode(s_address_mode: MTLSamplerAddressMode) {}
+    private var _maxAnisotropyBacking: NSUInteger = 1uL
 
-    open fun tAddressMode(): MTLSamplerAddressMode = MTLSamplerAddressMode.ClampToEdge
+    open fun maxAnisotropy(): NSUInteger = _maxAnisotropyBacking
 
-    open fun setTAddressMode(t_address_mode: MTLSamplerAddressMode) {}
+    open fun setMaxAnisotropy(max_anisotropy: NSUInteger) {
+        _maxAnisotropyBacking = max_anisotropy
+    }
 
-    open fun rAddressMode(): MTLSamplerAddressMode = MTLSamplerAddressMode.ClampToEdge
+    private var _sAddressModeBacking: MTLSamplerAddressMode = MTLSamplerAddressMode.ClampToEdge
 
-    open fun setRAddressMode(r_address_mode: MTLSamplerAddressMode) {}
+    open fun sAddressMode(): MTLSamplerAddressMode = _sAddressModeBacking
 
-    open fun borderColor(): MTLSamplerBorderColor = MTLSamplerBorderColor.TransparentBlack
+    open fun setSAddressMode(s_address_mode: MTLSamplerAddressMode) {
+        _sAddressModeBacking = s_address_mode
+    }
 
-    open fun setBorderColor(border_color: MTLSamplerBorderColor) {}
+    private var _tAddressModeBacking: MTLSamplerAddressMode = MTLSamplerAddressMode.ClampToEdge
 
-    open fun normalizedCoordinates(): Boolean = true
+    open fun tAddressMode(): MTLSamplerAddressMode = _tAddressModeBacking
 
-    open fun setNormalizedCoordinates(normalized_coordinates: Boolean) {}
+    open fun setTAddressMode(t_address_mode: MTLSamplerAddressMode) {
+        _tAddressModeBacking = t_address_mode
+    }
 
-    open fun lodMinClamp(): Float = 0.0f
+    private var _rAddressModeBacking: MTLSamplerAddressMode = MTLSamplerAddressMode.ClampToEdge
 
-    open fun setLodMinClamp(lod_min_clamp: Float) {}
+    open fun rAddressMode(): MTLSamplerAddressMode = _rAddressModeBacking
 
-    open fun lodMaxClamp(): Float = Float.MAX_VALUE
+    open fun setRAddressMode(r_address_mode: MTLSamplerAddressMode) {
+        _rAddressModeBacking = r_address_mode
+    }
 
-    open fun setLodMaxClamp(lod_max_clamp: Float) {}
+    private var _borderColorBacking: MTLSamplerBorderColor = MTLSamplerBorderColor.TransparentBlack
 
-    open fun lodAverage(): Boolean = false
+    open fun borderColor(): MTLSamplerBorderColor = _borderColorBacking
 
-    open fun setLodAverage(lod_average: Boolean) {}
+    open fun setBorderColor(border_color: MTLSamplerBorderColor) {
+        _borderColorBacking = border_color
+    }
 
-    open fun compareFunction(): MTLCompareFunction = MTLCompareFunction.Never
+    private var _normalizedCoordinatesBacking: Boolean = true
 
-    open fun setCompareFunction(compare_function: MTLCompareFunction) {}
+    open fun normalizedCoordinates(): Boolean = _normalizedCoordinatesBacking
 
-    open fun supportArgumentBuffers(): Boolean = false
+    open fun setNormalizedCoordinates(normalized_coordinates: Boolean) {
+        _normalizedCoordinatesBacking = normalized_coordinates
+    }
 
-    open fun setSupportArgumentBuffers(support_argument_buffers: Boolean) {}
+    private var _lodMinClampBacking: Float = 0.0f
 
-    open fun label(): NSString? = null
+    open fun lodMinClamp(): Float = _lodMinClampBacking
 
-    open fun setLabel(label: NSString?) {}
+    open fun setLodMinClamp(lod_min_clamp: Float) {
+        _lodMinClampBacking = lod_min_clamp
+    }
+
+    private var _lodMaxClampBacking: Float = Float.MAX_VALUE
+
+    open fun lodMaxClamp(): Float = _lodMaxClampBacking
+
+    open fun setLodMaxClamp(lod_max_clamp: Float) {
+        _lodMaxClampBacking = lod_max_clamp
+    }
+
+    private var _lodAverageBacking: Boolean = false
+
+    open fun lodAverage(): Boolean = _lodAverageBacking
+
+    open fun setLodAverage(lod_average: Boolean) {
+        _lodAverageBacking = lod_average
+    }
+
+    private var _compareFunctionBacking: MTLCompareFunction = MTLCompareFunction.Never
+
+    open fun compareFunction(): MTLCompareFunction = _compareFunctionBacking
+
+    open fun setCompareFunction(compare_function: MTLCompareFunction) {
+        _compareFunctionBacking = compare_function
+    }
+
+    private var _supportArgumentBuffersBacking: Boolean = false
+
+    open fun supportArgumentBuffers(): Boolean = _supportArgumentBuffersBacking
+
+    open fun setSupportArgumentBuffers(support_argument_buffers: Boolean) {
+        _supportArgumentBuffersBacking = support_argument_buffers
+    }
+
+    private var _labelBacking: NSString? = null
+
+    open fun label(): NSString? = _labelBacking
+
+    open fun setLabel(label: NSString?) {
+        _labelBacking = label
+    }
 
     override fun copy(): Any = this
 

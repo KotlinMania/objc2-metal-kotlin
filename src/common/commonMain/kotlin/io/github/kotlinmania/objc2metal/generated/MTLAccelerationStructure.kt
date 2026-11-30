@@ -249,9 +249,13 @@ open class MTLAccelerationStructureDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureDescriptor
 
-    open fun usage(): MTLAccelerationStructureUsage = MTLAccelerationStructureUsage.None
+    private var _usageBacking: MTLAccelerationStructureUsage = MTLAccelerationStructureUsage.None
 
-    open fun setUsage(usage: MTLAccelerationStructureUsage) {}
+    open fun usage(): MTLAccelerationStructureUsage = _usageBacking
+
+    open fun setUsage(usage: MTLAccelerationStructureUsage) {
+        _usageBacking = usage
+    }
 
     override fun copy(): Any = this
 
@@ -271,39 +275,69 @@ open class MTLAccelerationStructureGeometryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureGeometryDescriptor
 
-    open fun intersectionFunctionTableOffset(): NSUInteger = 0uL
+    private var _intersectionFunctionTableOffsetBacking: NSUInteger = 0uL
 
-    open fun setIntersectionFunctionTableOffset(intersection_function_table_offset: NSUInteger) {}
+    open fun intersectionFunctionTableOffset(): NSUInteger = _intersectionFunctionTableOffsetBacking
 
-    open fun opaque(): Boolean = true
+    open fun setIntersectionFunctionTableOffset(intersection_function_table_offset: NSUInteger) {
+        _intersectionFunctionTableOffsetBacking = intersection_function_table_offset
+    }
 
-    open fun setOpaque(opaque: Boolean) {}
+    private var _opaqueBacking: Boolean = true
 
-    open fun allowDuplicateIntersectionFunctionInvocation(): Boolean = true
+    open fun opaque(): Boolean = _opaqueBacking
 
-    open fun setAllowDuplicateIntersectionFunctionInvocation(
-        allow_duplicate_intersection_function_invocation: Boolean,
-    ) {}
+    open fun setOpaque(opaque: Boolean) {
+        _opaqueBacking = opaque
+    }
 
-    open fun label(): NSString? = null
+    private var _allowDuplicateIntersectionFunctionInvocationBacking: Boolean = true
 
-    open fun setLabel(label: NSString?) {}
+    open fun allowDuplicateIntersectionFunctionInvocation(): Boolean = _allowDuplicateIntersectionFunctionInvocationBacking
 
-    open fun primitiveDataBuffer(): MTLBuffer? = null
+    open fun setAllowDuplicateIntersectionFunctionInvocation(allow_duplicate_intersection_function_invocation: Boolean) {
+        _allowDuplicateIntersectionFunctionInvocationBacking = allow_duplicate_intersection_function_invocation
+    }
 
-    open fun setPrimitiveDataBuffer(primitive_data_buffer: MTLBuffer?) {}
+    private var _labelBacking: NSString? = null
 
-    open fun primitiveDataBufferOffset(): NSUInteger = 0uL
+    open fun label(): NSString? = _labelBacking
 
-    open fun setPrimitiveDataBufferOffset(primitive_data_buffer_offset: NSUInteger) {}
+    open fun setLabel(label: NSString?) {
+        _labelBacking = label
+    }
 
-    open fun primitiveDataStride(): NSUInteger = 0uL
+    private var _primitiveDataBufferBacking: MTLBuffer? = null
 
-    open fun setPrimitiveDataStride(primitive_data_stride: NSUInteger) {}
+    open fun primitiveDataBuffer(): MTLBuffer? = _primitiveDataBufferBacking
 
-    open fun primitiveDataElementSize(): NSUInteger = 0uL
+    open fun setPrimitiveDataBuffer(primitive_data_buffer: MTLBuffer?) {
+        _primitiveDataBufferBacking = primitive_data_buffer
+    }
 
-    open fun setPrimitiveDataElementSize(primitive_data_element_size: NSUInteger) {}
+    private var _primitiveDataBufferOffsetBacking: NSUInteger = 0uL
+
+    open fun primitiveDataBufferOffset(): NSUInteger = _primitiveDataBufferOffsetBacking
+
+    open fun setPrimitiveDataBufferOffset(primitive_data_buffer_offset: NSUInteger) {
+        _primitiveDataBufferOffsetBacking = primitive_data_buffer_offset
+    }
+
+    private var _primitiveDataStrideBacking: NSUInteger = 0uL
+
+    open fun primitiveDataStride(): NSUInteger = _primitiveDataStrideBacking
+
+    open fun setPrimitiveDataStride(primitive_data_stride: NSUInteger) {
+        _primitiveDataStrideBacking = primitive_data_stride
+    }
+
+    private var _primitiveDataElementSizeBacking: NSUInteger = 0uL
+
+    open fun primitiveDataElementSize(): NSUInteger = _primitiveDataElementSizeBacking
+
+    open fun setPrimitiveDataElementSize(primitive_data_element_size: NSUInteger) {
+        _primitiveDataElementSizeBacking = primitive_data_element_size
+    }
 
     override fun copy(): Any = this
 
@@ -323,31 +357,53 @@ open class MTLPrimitiveAccelerationStructureDescriptor :
     NSObjectProtocol {
     typealias Result = MTLPrimitiveAccelerationStructureDescriptor
 
-    open fun geometryDescriptors(): NSArray<MTLAccelerationStructureGeometryDescriptor>? = null
+    private var _geometryDescriptorsBacking: NSArray<MTLAccelerationStructureGeometryDescriptor>? = null
 
-    open fun setGeometryDescriptors(
-        geometry_descriptors: NSArray<MTLAccelerationStructureGeometryDescriptor>?,
-    ) {}
+    open fun geometryDescriptors(): NSArray<MTLAccelerationStructureGeometryDescriptor>? = _geometryDescriptorsBacking
 
-    open fun motionStartBorderMode(): MTLMotionBorderMode = MTLMotionBorderMode.Clamp
+    open fun setGeometryDescriptors(geometry_descriptors: NSArray<MTLAccelerationStructureGeometryDescriptor>?) {
+        _geometryDescriptorsBacking = geometry_descriptors
+    }
 
-    open fun setMotionStartBorderMode(motion_start_border_mode: MTLMotionBorderMode) {}
+    private var _motionStartBorderModeBacking: MTLMotionBorderMode = MTLMotionBorderMode.Clamp
 
-    open fun motionEndBorderMode(): MTLMotionBorderMode = MTLMotionBorderMode.Clamp
+    open fun motionStartBorderMode(): MTLMotionBorderMode = _motionStartBorderModeBacking
 
-    open fun setMotionEndBorderMode(motion_end_border_mode: MTLMotionBorderMode) {}
+    open fun setMotionStartBorderMode(motion_start_border_mode: MTLMotionBorderMode) {
+        _motionStartBorderModeBacking = motion_start_border_mode
+    }
 
-    open fun motionStartTime(): Float = 0.0f
+    private var _motionEndBorderModeBacking: MTLMotionBorderMode = MTLMotionBorderMode.Clamp
 
-    open fun setMotionStartTime(motion_start_time: Float) {}
+    open fun motionEndBorderMode(): MTLMotionBorderMode = _motionEndBorderModeBacking
 
-    open fun motionEndTime(): Float = 1.0f
+    open fun setMotionEndBorderMode(motion_end_border_mode: MTLMotionBorderMode) {
+        _motionEndBorderModeBacking = motion_end_border_mode
+    }
 
-    open fun setMotionEndTime(motion_end_time: Float) {}
+    private var _motionStartTimeBacking: Float = 0.0f
 
-    open fun motionKeyframeCount(): NSUInteger = 1uL
+    open fun motionStartTime(): Float = _motionStartTimeBacking
 
-    open fun setMotionKeyframeCount(motion_keyframe_count: NSUInteger) {}
+    open fun setMotionStartTime(motion_start_time: Float) {
+        _motionStartTimeBacking = motion_start_time
+    }
+
+    private var _motionEndTimeBacking: Float = 1.0f
+
+    open fun motionEndTime(): Float = _motionEndTimeBacking
+
+    open fun setMotionEndTime(motion_end_time: Float) {
+        _motionEndTimeBacking = motion_end_time
+    }
+
+    private var _motionKeyframeCountBacking: NSUInteger = 1uL
+
+    open fun motionKeyframeCount(): NSUInteger = _motionKeyframeCountBacking
+
+    open fun setMotionKeyframeCount(motion_keyframe_count: NSUInteger) {
+        _motionKeyframeCountBacking = motion_keyframe_count
+    }
 
     override fun copy(): Any = this
 
@@ -372,49 +428,93 @@ open class MTLAccelerationStructureTriangleGeometryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureTriangleGeometryDescriptor
 
-    open fun vertexBuffer(): MTLBuffer? = null
+    private var _vertexBufferBacking: MTLBuffer? = null
 
-    open fun setVertexBuffer(vertex_buffer: MTLBuffer?) {}
+    open fun vertexBuffer(): MTLBuffer? = _vertexBufferBacking
 
-    open fun vertexBufferOffset(): NSUInteger = 0uL
+    open fun setVertexBuffer(vertex_buffer: MTLBuffer?) {
+        _vertexBufferBacking = vertex_buffer
+    }
 
-    open fun setVertexBufferOffset(vertex_buffer_offset: NSUInteger) {}
+    private var _vertexBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun vertexFormat(): MTLAttributeFormat = MTLAttributeFormat.Float3
+    open fun vertexBufferOffset(): NSUInteger = _vertexBufferOffsetBacking
 
-    open fun setVertexFormat(vertex_format: MTLAttributeFormat) {}
+    open fun setVertexBufferOffset(vertex_buffer_offset: NSUInteger) {
+        _vertexBufferOffsetBacking = vertex_buffer_offset
+    }
 
-    open fun vertexStride(): NSUInteger = 0uL
+    private var _vertexFormatBacking: MTLAttributeFormat = MTLAttributeFormat.Float3
 
-    open fun setVertexStride(vertex_stride: NSUInteger) {}
+    open fun vertexFormat(): MTLAttributeFormat = _vertexFormatBacking
 
-    open fun indexBuffer(): MTLBuffer? = null
+    open fun setVertexFormat(vertex_format: MTLAttributeFormat) {
+        _vertexFormatBacking = vertex_format
+    }
 
-    open fun setIndexBuffer(index_buffer: MTLBuffer?) {}
+    private var _vertexStrideBacking: NSUInteger = 0uL
 
-    open fun indexBufferOffset(): NSUInteger = 0uL
+    open fun vertexStride(): NSUInteger = _vertexStrideBacking
 
-    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {}
+    open fun setVertexStride(vertex_stride: NSUInteger) {
+        _vertexStrideBacking = vertex_stride
+    }
 
-    open fun indexType(): MTLIndexType = MTLIndexType.UInt32
+    private var _indexBufferBacking: MTLBuffer? = null
 
-    open fun setIndexType(index_type: MTLIndexType) {}
+    open fun indexBuffer(): MTLBuffer? = _indexBufferBacking
 
-    open fun triangleCount(): NSUInteger = 0uL
+    open fun setIndexBuffer(index_buffer: MTLBuffer?) {
+        _indexBufferBacking = index_buffer
+    }
 
-    open fun setTriangleCount(triangle_count: NSUInteger) {}
+    private var _indexBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun transformationMatrixBuffer(): MTLBuffer? = null
+    open fun indexBufferOffset(): NSUInteger = _indexBufferOffsetBacking
 
-    open fun setTransformationMatrixBuffer(transformation_matrix_buffer: MTLBuffer?) {}
+    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {
+        _indexBufferOffsetBacking = index_buffer_offset
+    }
 
-    open fun transformationMatrixBufferOffset(): NSUInteger = 0uL
+    private var _indexTypeBacking: MTLIndexType = MTLIndexType.UInt32
 
-    open fun setTransformationMatrixBufferOffset(transformation_matrix_buffer_offset: NSUInteger) {}
+    open fun indexType(): MTLIndexType = _indexTypeBacking
 
-    open fun transformationMatrixLayout(): MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+    open fun setIndexType(index_type: MTLIndexType) {
+        _indexTypeBacking = index_type
+    }
 
-    open fun setTransformationMatrixLayout(transformation_matrix_layout: MTLMatrixLayout) {}
+    private var _triangleCountBacking: NSUInteger = 0uL
+
+    open fun triangleCount(): NSUInteger = _triangleCountBacking
+
+    open fun setTriangleCount(triangle_count: NSUInteger) {
+        _triangleCountBacking = triangle_count
+    }
+
+    private var _transformationMatrixBufferBacking: MTLBuffer? = null
+
+    open fun transformationMatrixBuffer(): MTLBuffer? = _transformationMatrixBufferBacking
+
+    open fun setTransformationMatrixBuffer(transformation_matrix_buffer: MTLBuffer?) {
+        _transformationMatrixBufferBacking = transformation_matrix_buffer
+    }
+
+    private var _transformationMatrixBufferOffsetBacking: NSUInteger = 0uL
+
+    open fun transformationMatrixBufferOffset(): NSUInteger = _transformationMatrixBufferOffsetBacking
+
+    open fun setTransformationMatrixBufferOffset(transformation_matrix_buffer_offset: NSUInteger) {
+        _transformationMatrixBufferOffsetBacking = transformation_matrix_buffer_offset
+    }
+
+    private var _transformationMatrixLayoutBacking: MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+
+    open fun transformationMatrixLayout(): MTLMatrixLayout = _transformationMatrixLayoutBacking
+
+    open fun setTransformationMatrixLayout(transformation_matrix_layout: MTLMatrixLayout) {
+        _transformationMatrixLayoutBacking = transformation_matrix_layout
+    }
 
     override fun copy(): Any = this
 
@@ -439,21 +539,37 @@ open class MTLAccelerationStructureBoundingBoxGeometryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureBoundingBoxGeometryDescriptor
 
-    open fun boundingBoxBuffer(): MTLBuffer? = null
+    private var _boundingBoxBufferBacking: MTLBuffer? = null
 
-    open fun setBoundingBoxBuffer(bounding_box_buffer: MTLBuffer?) {}
+    open fun boundingBoxBuffer(): MTLBuffer? = _boundingBoxBufferBacking
 
-    open fun boundingBoxBufferOffset(): NSUInteger = 0uL
+    open fun setBoundingBoxBuffer(bounding_box_buffer: MTLBuffer?) {
+        _boundingBoxBufferBacking = bounding_box_buffer
+    }
 
-    open fun setBoundingBoxBufferOffset(bounding_box_buffer_offset: NSUInteger) {}
+    private var _boundingBoxBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun boundingBoxStride(): NSUInteger = 24uL
+    open fun boundingBoxBufferOffset(): NSUInteger = _boundingBoxBufferOffsetBacking
 
-    open fun setBoundingBoxStride(bounding_box_stride: NSUInteger) {}
+    open fun setBoundingBoxBufferOffset(bounding_box_buffer_offset: NSUInteger) {
+        _boundingBoxBufferOffsetBacking = bounding_box_buffer_offset
+    }
 
-    open fun boundingBoxCount(): NSUInteger = 0uL
+    private var _boundingBoxStrideBacking: NSUInteger = 24uL
 
-    open fun setBoundingBoxCount(bounding_box_count: NSUInteger) {}
+    open fun boundingBoxStride(): NSUInteger = _boundingBoxStrideBacking
+
+    open fun setBoundingBoxStride(bounding_box_stride: NSUInteger) {
+        _boundingBoxStrideBacking = bounding_box_stride
+    }
+
+    private var _boundingBoxCountBacking: NSUInteger = 0uL
+
+    open fun boundingBoxCount(): NSUInteger = _boundingBoxCountBacking
+
+    open fun setBoundingBoxCount(bounding_box_count: NSUInteger) {
+        _boundingBoxCountBacking = bounding_box_count
+    }
 
     override fun copy(): Any = this
 
@@ -475,13 +591,21 @@ open class MTLAccelerationStructureBoundingBoxGeometryDescriptor :
 open class MTLMotionKeyframeData :
     NSObject(),
     NSObjectProtocol {
-    open fun buffer(): MTLBuffer? = null
+    private var _bufferBacking: MTLBuffer? = null
 
-    open fun setBuffer(buffer: MTLBuffer?) {}
+    open fun buffer(): MTLBuffer? = _bufferBacking
 
-    open fun offset(): NSUInteger = 0uL
+    open fun setBuffer(buffer: MTLBuffer?) {
+        _bufferBacking = buffer
+    }
 
-    open fun setOffset(offset: NSUInteger) {}
+    private var _offsetBacking: NSUInteger = 0uL
+
+    open fun offset(): NSUInteger = _offsetBacking
+
+    open fun setOffset(offset: NSUInteger) {
+        _offsetBacking = offset
+    }
 
     companion object {
         fun data(): MTLMotionKeyframeData = MTLMotionKeyframeData()
@@ -501,45 +625,85 @@ open class MTLAccelerationStructureMotionTriangleGeometryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureMotionTriangleGeometryDescriptor
 
-    open fun vertexBuffers(): NSArray<MTLMotionKeyframeData> = NSArray()
+    private var _vertexBuffersBacking: NSArray<MTLMotionKeyframeData> = NSArray()
 
-    open fun setVertexBuffers(vertex_buffers: NSArray<MTLMotionKeyframeData>) {}
+    open fun vertexBuffers(): NSArray<MTLMotionKeyframeData> = _vertexBuffersBacking
 
-    open fun vertexFormat(): MTLAttributeFormat = MTLAttributeFormat.Float3
+    open fun setVertexBuffers(vertex_buffers: NSArray<MTLMotionKeyframeData>) {
+        _vertexBuffersBacking = vertex_buffers
+    }
 
-    open fun setVertexFormat(vertex_format: MTLAttributeFormat) {}
+    private var _vertexFormatBacking: MTLAttributeFormat = MTLAttributeFormat.Float3
 
-    open fun vertexStride(): NSUInteger = 0uL
+    open fun vertexFormat(): MTLAttributeFormat = _vertexFormatBacking
 
-    open fun setVertexStride(vertex_stride: NSUInteger) {}
+    open fun setVertexFormat(vertex_format: MTLAttributeFormat) {
+        _vertexFormatBacking = vertex_format
+    }
 
-    open fun indexBuffer(): MTLBuffer? = null
+    private var _vertexStrideBacking: NSUInteger = 0uL
 
-    open fun setIndexBuffer(index_buffer: MTLBuffer?) {}
+    open fun vertexStride(): NSUInteger = _vertexStrideBacking
 
-    open fun indexBufferOffset(): NSUInteger = 0uL
+    open fun setVertexStride(vertex_stride: NSUInteger) {
+        _vertexStrideBacking = vertex_stride
+    }
 
-    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {}
+    private var _indexBufferBacking: MTLBuffer? = null
 
-    open fun indexType(): MTLIndexType = MTLIndexType.UInt32
+    open fun indexBuffer(): MTLBuffer? = _indexBufferBacking
 
-    open fun setIndexType(index_type: MTLIndexType) {}
+    open fun setIndexBuffer(index_buffer: MTLBuffer?) {
+        _indexBufferBacking = index_buffer
+    }
 
-    open fun triangleCount(): NSUInteger = 0uL
+    private var _indexBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun setTriangleCount(triangle_count: NSUInteger) {}
+    open fun indexBufferOffset(): NSUInteger = _indexBufferOffsetBacking
 
-    open fun transformationMatrixBuffer(): MTLBuffer? = null
+    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {
+        _indexBufferOffsetBacking = index_buffer_offset
+    }
 
-    open fun setTransformationMatrixBuffer(transformation_matrix_buffer: MTLBuffer?) {}
+    private var _indexTypeBacking: MTLIndexType = MTLIndexType.UInt32
 
-    open fun transformationMatrixBufferOffset(): NSUInteger = 0uL
+    open fun indexType(): MTLIndexType = _indexTypeBacking
 
-    open fun setTransformationMatrixBufferOffset(transformation_matrix_buffer_offset: NSUInteger) {}
+    open fun setIndexType(index_type: MTLIndexType) {
+        _indexTypeBacking = index_type
+    }
 
-    open fun transformationMatrixLayout(): MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+    private var _triangleCountBacking: NSUInteger = 0uL
 
-    open fun setTransformationMatrixLayout(transformation_matrix_layout: MTLMatrixLayout) {}
+    open fun triangleCount(): NSUInteger = _triangleCountBacking
+
+    open fun setTriangleCount(triangle_count: NSUInteger) {
+        _triangleCountBacking = triangle_count
+    }
+
+    private var _transformationMatrixBufferBacking: MTLBuffer? = null
+
+    open fun transformationMatrixBuffer(): MTLBuffer? = _transformationMatrixBufferBacking
+
+    open fun setTransformationMatrixBuffer(transformation_matrix_buffer: MTLBuffer?) {
+        _transformationMatrixBufferBacking = transformation_matrix_buffer
+    }
+
+    private var _transformationMatrixBufferOffsetBacking: NSUInteger = 0uL
+
+    open fun transformationMatrixBufferOffset(): NSUInteger = _transformationMatrixBufferOffsetBacking
+
+    open fun setTransformationMatrixBufferOffset(transformation_matrix_buffer_offset: NSUInteger) {
+        _transformationMatrixBufferOffsetBacking = transformation_matrix_buffer_offset
+    }
+
+    private var _transformationMatrixLayoutBacking: MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+
+    open fun transformationMatrixLayout(): MTLMatrixLayout = _transformationMatrixLayoutBacking
+
+    open fun setTransformationMatrixLayout(transformation_matrix_layout: MTLMatrixLayout) {
+        _transformationMatrixLayoutBacking = transformation_matrix_layout
+    }
 
     override fun copy(): Any = this
 
@@ -564,17 +728,29 @@ open class MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor
 
-    open fun boundingBoxBuffers(): NSArray<MTLMotionKeyframeData> = NSArray()
+    private var _boundingBoxBuffersBacking: NSArray<MTLMotionKeyframeData> = NSArray()
 
-    open fun setBoundingBoxBuffers(bounding_box_buffers: NSArray<MTLMotionKeyframeData>) {}
+    open fun boundingBoxBuffers(): NSArray<MTLMotionKeyframeData> = _boundingBoxBuffersBacking
 
-    open fun boundingBoxStride(): NSUInteger = 24uL
+    open fun setBoundingBoxBuffers(bounding_box_buffers: NSArray<MTLMotionKeyframeData>) {
+        _boundingBoxBuffersBacking = bounding_box_buffers
+    }
 
-    open fun setBoundingBoxStride(bounding_box_stride: NSUInteger) {}
+    private var _boundingBoxStrideBacking: NSUInteger = 24uL
 
-    open fun boundingBoxCount(): NSUInteger = 0uL
+    open fun boundingBoxStride(): NSUInteger = _boundingBoxStrideBacking
 
-    open fun setBoundingBoxCount(bounding_box_count: NSUInteger) {}
+    open fun setBoundingBoxStride(bounding_box_stride: NSUInteger) {
+        _boundingBoxStrideBacking = bounding_box_stride
+    }
+
+    private var _boundingBoxCountBacking: NSUInteger = 0uL
+
+    open fun boundingBoxCount(): NSUInteger = _boundingBoxCountBacking
+
+    open fun setBoundingBoxCount(bounding_box_count: NSUInteger) {
+        _boundingBoxCountBacking = bounding_box_count
+    }
 
     override fun copy(): Any = this
 
@@ -599,73 +775,141 @@ open class MTLAccelerationStructureCurveGeometryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureCurveGeometryDescriptor
 
-    open fun controlPointBuffer(): MTLBuffer? = null
+    private var _controlPointBufferBacking: MTLBuffer? = null
 
-    open fun setControlPointBuffer(control_point_buffer: MTLBuffer?) {}
+    open fun controlPointBuffer(): MTLBuffer? = _controlPointBufferBacking
 
-    open fun controlPointBufferOffset(): NSUInteger = 0uL
+    open fun setControlPointBuffer(control_point_buffer: MTLBuffer?) {
+        _controlPointBufferBacking = control_point_buffer
+    }
 
-    open fun setControlPointBufferOffset(control_point_buffer_offset: NSUInteger) {}
+    private var _controlPointBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun controlPointCount(): NSUInteger = 0uL
+    open fun controlPointBufferOffset(): NSUInteger = _controlPointBufferOffsetBacking
 
-    open fun setControlPointCount(control_point_count: NSUInteger) {}
+    open fun setControlPointBufferOffset(control_point_buffer_offset: NSUInteger) {
+        _controlPointBufferOffsetBacking = control_point_buffer_offset
+    }
 
-    open fun controlPointStride(): NSUInteger = 0uL
+    private var _controlPointCountBacking: NSUInteger = 0uL
 
-    open fun setControlPointStride(control_point_stride: NSUInteger) {}
+    open fun controlPointCount(): NSUInteger = _controlPointCountBacking
 
-    open fun controlPointFormat(): MTLAttributeFormat = MTLAttributeFormat.Float3
+    open fun setControlPointCount(control_point_count: NSUInteger) {
+        _controlPointCountBacking = control_point_count
+    }
 
-    open fun setControlPointFormat(control_point_format: MTLAttributeFormat) {}
+    private var _controlPointStrideBacking: NSUInteger = 0uL
 
-    open fun radiusBuffer(): MTLBuffer? = null
+    open fun controlPointStride(): NSUInteger = _controlPointStrideBacking
 
-    open fun setRadiusBuffer(radius_buffer: MTLBuffer?) {}
+    open fun setControlPointStride(control_point_stride: NSUInteger) {
+        _controlPointStrideBacking = control_point_stride
+    }
 
-    open fun radiusBufferOffset(): NSUInteger = 0uL
+    private var _controlPointFormatBacking: MTLAttributeFormat = MTLAttributeFormat.Float3
 
-    open fun setRadiusBufferOffset(radius_buffer_offset: NSUInteger) {}
+    open fun controlPointFormat(): MTLAttributeFormat = _controlPointFormatBacking
 
-    open fun radiusFormat(): MTLAttributeFormat = MTLAttributeFormat.Float
+    open fun setControlPointFormat(control_point_format: MTLAttributeFormat) {
+        _controlPointFormatBacking = control_point_format
+    }
 
-    open fun setRadiusFormat(radius_format: MTLAttributeFormat) {}
+    private var _radiusBufferBacking: MTLBuffer? = null
 
-    open fun radiusStride(): NSUInteger = 0uL
+    open fun radiusBuffer(): MTLBuffer? = _radiusBufferBacking
 
-    open fun setRadiusStride(radius_stride: NSUInteger) {}
+    open fun setRadiusBuffer(radius_buffer: MTLBuffer?) {
+        _radiusBufferBacking = radius_buffer
+    }
 
-    open fun indexBuffer(): MTLBuffer? = null
+    private var _radiusBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun setIndexBuffer(index_buffer: MTLBuffer?) {}
+    open fun radiusBufferOffset(): NSUInteger = _radiusBufferOffsetBacking
 
-    open fun indexBufferOffset(): NSUInteger = 0uL
+    open fun setRadiusBufferOffset(radius_buffer_offset: NSUInteger) {
+        _radiusBufferOffsetBacking = radius_buffer_offset
+    }
 
-    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {}
+    private var _radiusFormatBacking: MTLAttributeFormat = MTLAttributeFormat.Float
 
-    open fun indexType(): MTLIndexType = MTLIndexType.UInt32
+    open fun radiusFormat(): MTLAttributeFormat = _radiusFormatBacking
 
-    open fun setIndexType(index_type: MTLIndexType) {}
+    open fun setRadiusFormat(radius_format: MTLAttributeFormat) {
+        _radiusFormatBacking = radius_format
+    }
 
-    open fun segmentCount(): NSUInteger = 0uL
+    private var _radiusStrideBacking: NSUInteger = 0uL
 
-    open fun setSegmentCount(segment_count: NSUInteger) {}
+    open fun radiusStride(): NSUInteger = _radiusStrideBacking
 
-    open fun segmentControlPointCount(): NSUInteger = 2uL
+    open fun setRadiusStride(radius_stride: NSUInteger) {
+        _radiusStrideBacking = radius_stride
+    }
 
-    open fun setSegmentControlPointCount(segment_control_point_count: NSUInteger) {}
+    private var _indexBufferBacking: MTLBuffer? = null
 
-    open fun curveType(): MTLCurveType = MTLCurveType.Round
+    open fun indexBuffer(): MTLBuffer? = _indexBufferBacking
 
-    open fun setCurveType(curve_type: MTLCurveType) {}
+    open fun setIndexBuffer(index_buffer: MTLBuffer?) {
+        _indexBufferBacking = index_buffer
+    }
 
-    open fun curveBasis(): MTLCurveBasis = MTLCurveBasis.BSpline
+    private var _indexBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun setCurveBasis(curve_basis: MTLCurveBasis) {}
+    open fun indexBufferOffset(): NSUInteger = _indexBufferOffsetBacking
 
-    open fun curveEndCaps(): MTLCurveEndCaps = MTLCurveEndCaps.None
+    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {
+        _indexBufferOffsetBacking = index_buffer_offset
+    }
 
-    open fun setCurveEndCaps(curve_end_caps: MTLCurveEndCaps) {}
+    private var _indexTypeBacking: MTLIndexType = MTLIndexType.UInt32
+
+    open fun indexType(): MTLIndexType = _indexTypeBacking
+
+    open fun setIndexType(index_type: MTLIndexType) {
+        _indexTypeBacking = index_type
+    }
+
+    private var _segmentCountBacking: NSUInteger = 0uL
+
+    open fun segmentCount(): NSUInteger = _segmentCountBacking
+
+    open fun setSegmentCount(segment_count: NSUInteger) {
+        _segmentCountBacking = segment_count
+    }
+
+    private var _segmentControlPointCountBacking: NSUInteger = 2uL
+
+    open fun segmentControlPointCount(): NSUInteger = _segmentControlPointCountBacking
+
+    open fun setSegmentControlPointCount(segment_control_point_count: NSUInteger) {
+        _segmentControlPointCountBacking = segment_control_point_count
+    }
+
+    private var _curveTypeBacking: MTLCurveType = MTLCurveType.Round
+
+    open fun curveType(): MTLCurveType = _curveTypeBacking
+
+    open fun setCurveType(curve_type: MTLCurveType) {
+        _curveTypeBacking = curve_type
+    }
+
+    private var _curveBasisBacking: MTLCurveBasis = MTLCurveBasis.BSpline
+
+    open fun curveBasis(): MTLCurveBasis = _curveBasisBacking
+
+    open fun setCurveBasis(curve_basis: MTLCurveBasis) {
+        _curveBasisBacking = curve_basis
+    }
+
+    private var _curveEndCapsBacking: MTLCurveEndCaps = MTLCurveEndCaps.None
+
+    open fun curveEndCaps(): MTLCurveEndCaps = _curveEndCapsBacking
+
+    open fun setCurveEndCaps(curve_end_caps: MTLCurveEndCaps) {
+        _curveEndCapsBacking = curve_end_caps
+    }
 
     override fun copy(): Any = this
 
@@ -690,65 +934,125 @@ open class MTLAccelerationStructureMotionCurveGeometryDescriptor :
     NSObjectProtocol {
     typealias Result = MTLAccelerationStructureMotionCurveGeometryDescriptor
 
-    open fun controlPointBuffers(): NSArray<MTLMotionKeyframeData> = NSArray()
+    private var _controlPointBuffersBacking: NSArray<MTLMotionKeyframeData> = NSArray()
 
-    open fun setControlPointBuffers(control_point_buffers: NSArray<MTLMotionKeyframeData>) {}
+    open fun controlPointBuffers(): NSArray<MTLMotionKeyframeData> = _controlPointBuffersBacking
 
-    open fun controlPointCount(): NSUInteger = 0uL
+    open fun setControlPointBuffers(control_point_buffers: NSArray<MTLMotionKeyframeData>) {
+        _controlPointBuffersBacking = control_point_buffers
+    }
 
-    open fun setControlPointCount(control_point_count: NSUInteger) {}
+    private var _controlPointCountBacking: NSUInteger = 0uL
 
-    open fun controlPointStride(): NSUInteger = 0uL
+    open fun controlPointCount(): NSUInteger = _controlPointCountBacking
 
-    open fun setControlPointStride(control_point_stride: NSUInteger) {}
+    open fun setControlPointCount(control_point_count: NSUInteger) {
+        _controlPointCountBacking = control_point_count
+    }
 
-    open fun controlPointFormat(): MTLAttributeFormat = MTLAttributeFormat.Float3
+    private var _controlPointStrideBacking: NSUInteger = 0uL
 
-    open fun setControlPointFormat(control_point_format: MTLAttributeFormat) {}
+    open fun controlPointStride(): NSUInteger = _controlPointStrideBacking
 
-    open fun radiusBuffers(): NSArray<MTLMotionKeyframeData> = NSArray()
+    open fun setControlPointStride(control_point_stride: NSUInteger) {
+        _controlPointStrideBacking = control_point_stride
+    }
 
-    open fun setRadiusBuffers(radius_buffers: NSArray<MTLMotionKeyframeData>) {}
+    private var _controlPointFormatBacking: MTLAttributeFormat = MTLAttributeFormat.Float3
 
-    open fun radiusFormat(): MTLAttributeFormat = MTLAttributeFormat.Float
+    open fun controlPointFormat(): MTLAttributeFormat = _controlPointFormatBacking
 
-    open fun setRadiusFormat(radius_format: MTLAttributeFormat) {}
+    open fun setControlPointFormat(control_point_format: MTLAttributeFormat) {
+        _controlPointFormatBacking = control_point_format
+    }
 
-    open fun radiusStride(): NSUInteger = 4uL
+    private var _radiusBuffersBacking: NSArray<MTLMotionKeyframeData> = NSArray()
 
-    open fun setRadiusStride(radius_stride: NSUInteger) {}
+    open fun radiusBuffers(): NSArray<MTLMotionKeyframeData> = _radiusBuffersBacking
 
-    open fun indexBuffer(): MTLBuffer? = null
+    open fun setRadiusBuffers(radius_buffers: NSArray<MTLMotionKeyframeData>) {
+        _radiusBuffersBacking = radius_buffers
+    }
 
-    open fun setIndexBuffer(index_buffer: MTLBuffer?) {}
+    private var _radiusFormatBacking: MTLAttributeFormat = MTLAttributeFormat.Float
 
-    open fun indexBufferOffset(): NSUInteger = 0uL
+    open fun radiusFormat(): MTLAttributeFormat = _radiusFormatBacking
 
-    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {}
+    open fun setRadiusFormat(radius_format: MTLAttributeFormat) {
+        _radiusFormatBacking = radius_format
+    }
 
-    open fun indexType(): MTLIndexType = MTLIndexType.UInt32
+    private var _radiusStrideBacking: NSUInteger = 4uL
 
-    open fun setIndexType(index_type: MTLIndexType) {}
+    open fun radiusStride(): NSUInteger = _radiusStrideBacking
 
-    open fun segmentCount(): NSUInteger = 0uL
+    open fun setRadiusStride(radius_stride: NSUInteger) {
+        _radiusStrideBacking = radius_stride
+    }
 
-    open fun setSegmentCount(segment_count: NSUInteger) {}
+    private var _indexBufferBacking: MTLBuffer? = null
 
-    open fun segmentControlPointCount(): NSUInteger = 2uL
+    open fun indexBuffer(): MTLBuffer? = _indexBufferBacking
 
-    open fun setSegmentControlPointCount(segment_control_point_count: NSUInteger) {}
+    open fun setIndexBuffer(index_buffer: MTLBuffer?) {
+        _indexBufferBacking = index_buffer
+    }
 
-    open fun curveType(): MTLCurveType = MTLCurveType.Round
+    private var _indexBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun setCurveType(curve_type: MTLCurveType) {}
+    open fun indexBufferOffset(): NSUInteger = _indexBufferOffsetBacking
 
-    open fun curveBasis(): MTLCurveBasis = MTLCurveBasis.BSpline
+    open fun setIndexBufferOffset(index_buffer_offset: NSUInteger) {
+        _indexBufferOffsetBacking = index_buffer_offset
+    }
 
-    open fun setCurveBasis(curve_basis: MTLCurveBasis) {}
+    private var _indexTypeBacking: MTLIndexType = MTLIndexType.UInt32
 
-    open fun curveEndCaps(): MTLCurveEndCaps = MTLCurveEndCaps.None
+    open fun indexType(): MTLIndexType = _indexTypeBacking
 
-    open fun setCurveEndCaps(curve_end_caps: MTLCurveEndCaps) {}
+    open fun setIndexType(index_type: MTLIndexType) {
+        _indexTypeBacking = index_type
+    }
+
+    private var _segmentCountBacking: NSUInteger = 0uL
+
+    open fun segmentCount(): NSUInteger = _segmentCountBacking
+
+    open fun setSegmentCount(segment_count: NSUInteger) {
+        _segmentCountBacking = segment_count
+    }
+
+    private var _segmentControlPointCountBacking: NSUInteger = 2uL
+
+    open fun segmentControlPointCount(): NSUInteger = _segmentControlPointCountBacking
+
+    open fun setSegmentControlPointCount(segment_control_point_count: NSUInteger) {
+        _segmentControlPointCountBacking = segment_control_point_count
+    }
+
+    private var _curveTypeBacking: MTLCurveType = MTLCurveType.Round
+
+    open fun curveType(): MTLCurveType = _curveTypeBacking
+
+    open fun setCurveType(curve_type: MTLCurveType) {
+        _curveTypeBacking = curve_type
+    }
+
+    private var _curveBasisBacking: MTLCurveBasis = MTLCurveBasis.BSpline
+
+    open fun curveBasis(): MTLCurveBasis = _curveBasisBacking
+
+    open fun setCurveBasis(curve_basis: MTLCurveBasis) {
+        _curveBasisBacking = curve_basis
+    }
+
+    private var _curveEndCapsBacking: MTLCurveEndCaps = MTLCurveEndCaps.None
+
+    open fun curveEndCaps(): MTLCurveEndCaps = _curveEndCapsBacking
+
+    open fun setCurveEndCaps(curve_end_caps: MTLCurveEndCaps) {
+        _curveEndCapsBacking = curve_end_caps
+    }
 
     override fun copy(): Any = this
 
@@ -773,60 +1077,101 @@ open class MTLInstanceAccelerationStructureDescriptor :
     NSObjectProtocol {
     typealias Result = MTLInstanceAccelerationStructureDescriptor
 
-    open fun instanceDescriptorBuffer(): MTLBuffer? = null
+    private var _instanceDescriptorBufferBacking: MTLBuffer? = null
 
-    open fun setInstanceDescriptorBuffer(instance_descriptor_buffer: MTLBuffer?) {}
+    open fun instanceDescriptorBuffer(): MTLBuffer? = _instanceDescriptorBufferBacking
 
-    open fun instanceDescriptorBufferOffset(): NSUInteger = 0uL
+    open fun setInstanceDescriptorBuffer(instance_descriptor_buffer: MTLBuffer?) {
+        _instanceDescriptorBufferBacking = instance_descriptor_buffer
+    }
 
-    open fun setInstanceDescriptorBufferOffset(instance_descriptor_buffer_offset: NSUInteger) {}
+    private var _instanceDescriptorBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun instanceDescriptorStride(): NSUInteger = 0uL
+    open fun instanceDescriptorBufferOffset(): NSUInteger = _instanceDescriptorBufferOffsetBacking
 
-    open fun setInstanceDescriptorStride(instance_descriptor_stride: NSUInteger) {}
+    open fun setInstanceDescriptorBufferOffset(instance_descriptor_buffer_offset: NSUInteger) {
+        _instanceDescriptorBufferOffsetBacking = instance_descriptor_buffer_offset
+    }
 
-    open fun instanceCount(): NSUInteger = 0uL
+    private var _instanceDescriptorStrideBacking: NSUInteger = 0uL
 
-    open fun setInstanceCount(instance_count: NSUInteger) {}
+    open fun instanceDescriptorStride(): NSUInteger = _instanceDescriptorStrideBacking
 
-    open fun instancedAccelerationStructures(): NSArray<MTLAccelerationStructure>? = null
+    open fun setInstanceDescriptorStride(instance_descriptor_stride: NSUInteger) {
+        _instanceDescriptorStrideBacking = instance_descriptor_stride
+    }
 
-    open fun setInstancedAccelerationStructures(
-        instanced_acceleration_structures: NSArray<MTLAccelerationStructure>?,
-    ) {}
+    private var _instanceCountBacking: NSUInteger = 0uL
 
-    open fun instanceDescriptorType(): MTLAccelerationStructureInstanceDescriptorType =
-        MTLAccelerationStructureInstanceDescriptorType.Default
+    open fun instanceCount(): NSUInteger = _instanceCountBacking
 
-    open fun setInstanceDescriptorType(
-        instance_descriptor_type: MTLAccelerationStructureInstanceDescriptorType,
-    ) {}
+    open fun setInstanceCount(instance_count: NSUInteger) {
+        _instanceCountBacking = instance_count
+    }
 
-    open fun motionTransformBuffer(): MTLBuffer? = null
+    private var _instancedAccelerationStructuresBacking: NSArray<MTLAccelerationStructure>? = null
 
-    open fun setMotionTransformBuffer(motion_transform_buffer: MTLBuffer?) {}
+    open fun instancedAccelerationStructures(): NSArray<MTLAccelerationStructure>? = _instancedAccelerationStructuresBacking
 
-    open fun motionTransformBufferOffset(): NSUInteger = 0uL
+    open fun setInstancedAccelerationStructures(instanced_acceleration_structures: NSArray<MTLAccelerationStructure>?) {
+        _instancedAccelerationStructuresBacking = instanced_acceleration_structures
+    }
 
-    open fun setMotionTransformBufferOffset(motion_transform_buffer_offset: NSUInteger) {}
+    private var _instanceDescriptorTypeBacking: MTLAccelerationStructureInstanceDescriptorType = MTLAccelerationStructureInstanceDescriptorType.Default
 
-    open fun motionTransformCount(): NSUInteger = 0uL
+    open fun instanceDescriptorType(): MTLAccelerationStructureInstanceDescriptorType = _instanceDescriptorTypeBacking
 
-    open fun setMotionTransformCount(motion_transform_count: NSUInteger) {}
+    open fun setInstanceDescriptorType(instance_descriptor_type: MTLAccelerationStructureInstanceDescriptorType) {
+        _instanceDescriptorTypeBacking = instance_descriptor_type
+    }
 
-    open fun instanceTransformationMatrixLayout(): MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+    private var _motionTransformBufferBacking: MTLBuffer? = null
 
-    open fun setInstanceTransformationMatrixLayout(
-        instance_transformation_matrix_layout: MTLMatrixLayout,
-    ) {}
+    open fun motionTransformBuffer(): MTLBuffer? = _motionTransformBufferBacking
 
-    open fun motionTransformType(): MTLTransformType = MTLTransformType.PackedFloat4x3
+    open fun setMotionTransformBuffer(motion_transform_buffer: MTLBuffer?) {
+        _motionTransformBufferBacking = motion_transform_buffer
+    }
 
-    open fun setMotionTransformType(motion_transform_type: MTLTransformType) {}
+    private var _motionTransformBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun motionTransformStride(): NSUInteger = 0uL
+    open fun motionTransformBufferOffset(): NSUInteger = _motionTransformBufferOffsetBacking
 
-    open fun setMotionTransformStride(motion_transform_stride: NSUInteger) {}
+    open fun setMotionTransformBufferOffset(motion_transform_buffer_offset: NSUInteger) {
+        _motionTransformBufferOffsetBacking = motion_transform_buffer_offset
+    }
+
+    private var _motionTransformCountBacking: NSUInteger = 0uL
+
+    open fun motionTransformCount(): NSUInteger = _motionTransformCountBacking
+
+    open fun setMotionTransformCount(motion_transform_count: NSUInteger) {
+        _motionTransformCountBacking = motion_transform_count
+    }
+
+    private var _instanceTransformationMatrixLayoutBacking: MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+
+    open fun instanceTransformationMatrixLayout(): MTLMatrixLayout = _instanceTransformationMatrixLayoutBacking
+
+    open fun setInstanceTransformationMatrixLayout(instance_transformation_matrix_layout: MTLMatrixLayout) {
+        _instanceTransformationMatrixLayoutBacking = instance_transformation_matrix_layout
+    }
+
+    private var _motionTransformTypeBacking: MTLTransformType = MTLTransformType.PackedFloat4x3
+
+    open fun motionTransformType(): MTLTransformType = _motionTransformTypeBacking
+
+    open fun setMotionTransformType(motion_transform_type: MTLTransformType) {
+        _motionTransformTypeBacking = motion_transform_type
+    }
+
+    private var _motionTransformStrideBacking: NSUInteger = 0uL
+
+    open fun motionTransformStride(): NSUInteger = _motionTransformStrideBacking
+
+    open fun setMotionTransformStride(motion_transform_stride: NSUInteger) {
+        _motionTransformStrideBacking = motion_transform_stride
+    }
 
     override fun copy(): Any = this
 
@@ -851,70 +1196,125 @@ open class MTLIndirectInstanceAccelerationStructureDescriptor :
     NSObjectProtocol {
     typealias Result = MTLIndirectInstanceAccelerationStructureDescriptor
 
-    open fun instanceDescriptorBuffer(): MTLBuffer? = null
+    private var _instanceDescriptorBufferBacking: MTLBuffer? = null
 
-    open fun setInstanceDescriptorBuffer(instance_descriptor_buffer: MTLBuffer?) {}
+    open fun instanceDescriptorBuffer(): MTLBuffer? = _instanceDescriptorBufferBacking
 
-    open fun instanceDescriptorBufferOffset(): NSUInteger = 0uL
+    open fun setInstanceDescriptorBuffer(instance_descriptor_buffer: MTLBuffer?) {
+        _instanceDescriptorBufferBacking = instance_descriptor_buffer
+    }
 
-    open fun setInstanceDescriptorBufferOffset(instance_descriptor_buffer_offset: NSUInteger) {}
+    private var _instanceDescriptorBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun instanceDescriptorStride(): NSUInteger = 0uL
+    open fun instanceDescriptorBufferOffset(): NSUInteger = _instanceDescriptorBufferOffsetBacking
 
-    open fun setInstanceDescriptorStride(instance_descriptor_stride: NSUInteger) {}
+    open fun setInstanceDescriptorBufferOffset(instance_descriptor_buffer_offset: NSUInteger) {
+        _instanceDescriptorBufferOffsetBacking = instance_descriptor_buffer_offset
+    }
 
-    open fun maxInstanceCount(): NSUInteger = 0uL
+    private var _instanceDescriptorStrideBacking: NSUInteger = 0uL
 
-    open fun setMaxInstanceCount(max_instance_count: NSUInteger) {}
+    open fun instanceDescriptorStride(): NSUInteger = _instanceDescriptorStrideBacking
 
-    open fun instanceCountBuffer(): MTLBuffer? = null
+    open fun setInstanceDescriptorStride(instance_descriptor_stride: NSUInteger) {
+        _instanceDescriptorStrideBacking = instance_descriptor_stride
+    }
 
-    open fun setInstanceCountBuffer(instance_count_buffer: MTLBuffer?) {}
+    private var _maxInstanceCountBacking: NSUInteger = 0uL
 
-    open fun instanceCountBufferOffset(): NSUInteger = 0uL
+    open fun maxInstanceCount(): NSUInteger = _maxInstanceCountBacking
 
-    open fun setInstanceCountBufferOffset(instance_count_buffer_offset: NSUInteger) {}
+    open fun setMaxInstanceCount(max_instance_count: NSUInteger) {
+        _maxInstanceCountBacking = max_instance_count
+    }
 
-    open fun instanceDescriptorType(): MTLAccelerationStructureInstanceDescriptorType =
-        MTLAccelerationStructureInstanceDescriptorType.Indirect
+    private var _instanceCountBufferBacking: MTLBuffer? = null
 
-    open fun setInstanceDescriptorType(
-        instance_descriptor_type: MTLAccelerationStructureInstanceDescriptorType,
-    ) {}
+    open fun instanceCountBuffer(): MTLBuffer? = _instanceCountBufferBacking
 
-    open fun motionTransformBuffer(): MTLBuffer? = null
+    open fun setInstanceCountBuffer(instance_count_buffer: MTLBuffer?) {
+        _instanceCountBufferBacking = instance_count_buffer
+    }
 
-    open fun setMotionTransformBuffer(motion_transform_buffer: MTLBuffer?) {}
+    private var _instanceCountBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun motionTransformBufferOffset(): NSUInteger = 0uL
+    open fun instanceCountBufferOffset(): NSUInteger = _instanceCountBufferOffsetBacking
 
-    open fun setMotionTransformBufferOffset(motion_transform_buffer_offset: NSUInteger) {}
+    open fun setInstanceCountBufferOffset(instance_count_buffer_offset: NSUInteger) {
+        _instanceCountBufferOffsetBacking = instance_count_buffer_offset
+    }
 
-    open fun maxMotionTransformCount(): NSUInteger = 0uL
+    private var _instanceDescriptorTypeBacking: MTLAccelerationStructureInstanceDescriptorType = MTLAccelerationStructureInstanceDescriptorType.Indirect
 
-    open fun setMaxMotionTransformCount(max_motion_transform_count: NSUInteger) {}
+    open fun instanceDescriptorType(): MTLAccelerationStructureInstanceDescriptorType = _instanceDescriptorTypeBacking
 
-    open fun motionTransformCountBuffer(): MTLBuffer? = null
+    open fun setInstanceDescriptorType(instance_descriptor_type: MTLAccelerationStructureInstanceDescriptorType) {
+        _instanceDescriptorTypeBacking = instance_descriptor_type
+    }
 
-    open fun setMotionTransformCountBuffer(motion_transform_count_buffer: MTLBuffer?) {}
+    private var _motionTransformBufferBacking: MTLBuffer? = null
 
-    open fun motionTransformCountBufferOffset(): NSUInteger = 0uL
+    open fun motionTransformBuffer(): MTLBuffer? = _motionTransformBufferBacking
 
-    open fun setMotionTransformCountBufferOffset(motion_transform_count_buffer_offset: NSUInteger) {}
+    open fun setMotionTransformBuffer(motion_transform_buffer: MTLBuffer?) {
+        _motionTransformBufferBacking = motion_transform_buffer
+    }
 
-    open fun instanceTransformationMatrixLayout(): MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+    private var _motionTransformBufferOffsetBacking: NSUInteger = 0uL
 
-    open fun setInstanceTransformationMatrixLayout(
-        instance_transformation_matrix_layout: MTLMatrixLayout,
-    ) {}
+    open fun motionTransformBufferOffset(): NSUInteger = _motionTransformBufferOffsetBacking
 
-    open fun motionTransformType(): MTLTransformType = MTLTransformType.PackedFloat4x3
+    open fun setMotionTransformBufferOffset(motion_transform_buffer_offset: NSUInteger) {
+        _motionTransformBufferOffsetBacking = motion_transform_buffer_offset
+    }
 
-    open fun setMotionTransformType(motion_transform_type: MTLTransformType) {}
+    private var _maxMotionTransformCountBacking: NSUInteger = 0uL
 
-    open fun motionTransformStride(): NSUInteger = 0uL
+    open fun maxMotionTransformCount(): NSUInteger = _maxMotionTransformCountBacking
 
-    open fun setMotionTransformStride(motion_transform_stride: NSUInteger) {}
+    open fun setMaxMotionTransformCount(max_motion_transform_count: NSUInteger) {
+        _maxMotionTransformCountBacking = max_motion_transform_count
+    }
+
+    private var _motionTransformCountBufferBacking: MTLBuffer? = null
+
+    open fun motionTransformCountBuffer(): MTLBuffer? = _motionTransformCountBufferBacking
+
+    open fun setMotionTransformCountBuffer(motion_transform_count_buffer: MTLBuffer?) {
+        _motionTransformCountBufferBacking = motion_transform_count_buffer
+    }
+
+    private var _motionTransformCountBufferOffsetBacking: NSUInteger = 0uL
+
+    open fun motionTransformCountBufferOffset(): NSUInteger = _motionTransformCountBufferOffsetBacking
+
+    open fun setMotionTransformCountBufferOffset(motion_transform_count_buffer_offset: NSUInteger) {
+        _motionTransformCountBufferOffsetBacking = motion_transform_count_buffer_offset
+    }
+
+    private var _instanceTransformationMatrixLayoutBacking: MTLMatrixLayout = MTLMatrixLayout.ColumnMajor
+
+    open fun instanceTransformationMatrixLayout(): MTLMatrixLayout = _instanceTransformationMatrixLayoutBacking
+
+    open fun setInstanceTransformationMatrixLayout(instance_transformation_matrix_layout: MTLMatrixLayout) {
+        _instanceTransformationMatrixLayoutBacking = instance_transformation_matrix_layout
+    }
+
+    private var _motionTransformTypeBacking: MTLTransformType = MTLTransformType.PackedFloat4x3
+
+    open fun motionTransformType(): MTLTransformType = _motionTransformTypeBacking
+
+    open fun setMotionTransformType(motion_transform_type: MTLTransformType) {
+        _motionTransformTypeBacking = motion_transform_type
+    }
+
+    private var _motionTransformStrideBacking: NSUInteger = 0uL
+
+    open fun motionTransformStride(): NSUInteger = _motionTransformStrideBacking
+
+    open fun setMotionTransformStride(motion_transform_stride: NSUInteger) {
+        _motionTransformStrideBacking = motion_transform_stride
+    }
 
     override fun copy(): Any = this
 

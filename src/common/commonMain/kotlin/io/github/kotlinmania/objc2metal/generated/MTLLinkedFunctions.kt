@@ -17,21 +17,37 @@ open class MTLLinkedFunctions :
     NSObjectProtocol {
     typealias Result = MTLLinkedFunctions
 
-    open fun functions(): NSArray<MTLFunction>? = null
+    private var _functionsBacking: NSArray<MTLFunction>? = null
 
-    open fun setFunctions(functions: NSArray<MTLFunction>?) {}
+    open fun functions(): NSArray<MTLFunction>? = _functionsBacking
 
-    open fun binaryFunctions(): NSArray<MTLFunction>? = null
+    open fun setFunctions(functions: NSArray<MTLFunction>?) {
+        _functionsBacking = functions
+    }
 
-    open fun setBinaryFunctions(binary_functions: NSArray<MTLFunction>?) {}
+    private var _binaryFunctionsBacking: NSArray<MTLFunction>? = null
 
-    open fun groups(): NSDictionary<NSString, NSArray<MTLFunction>>? = null
+    open fun binaryFunctions(): NSArray<MTLFunction>? = _binaryFunctionsBacking
 
-    open fun setGroups(groups: NSDictionary<NSString, NSArray<MTLFunction>>?) {}
+    open fun setBinaryFunctions(binary_functions: NSArray<MTLFunction>?) {
+        _binaryFunctionsBacking = binary_functions
+    }
 
-    open fun privateFunctions(): NSArray<MTLFunction>? = null
+    private var _groupsBacking: NSDictionary<NSString, NSArray<MTLFunction>>? = null
 
-    open fun setPrivateFunctions(private_functions: NSArray<MTLFunction>?) {}
+    open fun groups(): NSDictionary<NSString, NSArray<MTLFunction>>? = _groupsBacking
+
+    open fun setGroups(groups: NSDictionary<NSString, NSArray<MTLFunction>>?) {
+        _groupsBacking = groups
+    }
+
+    private var _privateFunctionsBacking: NSArray<MTLFunction>? = null
+
+    open fun privateFunctions(): NSArray<MTLFunction>? = _privateFunctionsBacking
+
+    open fun setPrivateFunctions(private_functions: NSArray<MTLFunction>?) {
+        _privateFunctionsBacking = private_functions
+    }
 
     override fun copy(): Any = this
 

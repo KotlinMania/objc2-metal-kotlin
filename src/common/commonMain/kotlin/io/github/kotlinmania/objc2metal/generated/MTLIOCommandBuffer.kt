@@ -25,7 +25,9 @@ data class MTLIOStatus(
 /**
  * Completion handler for MTLIOCommandBuffer.
  */
-typealias MTLIOCommandBufferHandler = (MTLIOCommandBuffer) -> Unit
+fun interface MTLIOCommandBufferHandler {
+    operator fun invoke(buffer: MTLIOCommandBuffer)
+}
 
 /**
  * Represents a list of IO commands for a queue to execute.

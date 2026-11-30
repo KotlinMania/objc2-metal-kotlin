@@ -91,21 +91,37 @@ open class MTLCounterSampleBufferDescriptor :
     NSObjectProtocol {
     typealias Result = MTLCounterSampleBufferDescriptor
 
-    open fun counterSet(): MTLCounterSet? = null
+    private var _counterSetBacking: MTLCounterSet? = null
 
-    open fun setCounterSet(counter_set: MTLCounterSet?) {}
+    open fun counterSet(): MTLCounterSet? = _counterSetBacking
 
-    open fun label(): NSString = NSString("")
+    open fun setCounterSet(counter_set: MTLCounterSet?) {
+        _counterSetBacking = counter_set
+    }
 
-    open fun setLabel(label: NSString) {}
+    private var _labelBacking: NSString = NSString("")
 
-    open fun storageMode(): MTLStorageMode = MTLStorageMode.Shared
+    open fun label(): NSString = _labelBacking
 
-    open fun setStorageMode(storage_mode: MTLStorageMode) {}
+    open fun setLabel(label: NSString) {
+        _labelBacking = label
+    }
 
-    open fun sampleCount(): NSUInteger = 0uL
+    private var _storageModeBacking: MTLStorageMode = MTLStorageMode.Shared
 
-    open fun setSampleCount(sample_count: NSUInteger) {}
+    open fun storageMode(): MTLStorageMode = _storageModeBacking
+
+    open fun setStorageMode(storage_mode: MTLStorageMode) {
+        _storageModeBacking = storage_mode
+    }
+
+    private var _sampleCountBacking: NSUInteger = 0uL
+
+    open fun sampleCount(): NSUInteger = _sampleCountBacking
+
+    open fun setSampleCount(sample_count: NSUInteger) {
+        _sampleCountBacking = sample_count
+    }
 
     override fun copy(): Any = this
 

@@ -2,12 +2,14 @@
 package io.github.kotlinmania.objc2metal.generated
 
 import io.github.kotlinmania.objc2foundation.NSCopying
+import io.github.kotlinmania.objc2foundation.NSError
 import io.github.kotlinmania.objc2foundation.NSObject
 import io.github.kotlinmania.objc2foundation.NSObjectProtocol
 import io.github.kotlinmania.objc2foundation.NSString
 import io.github.kotlinmania.objc2foundation.NSUInteger
 import io.github.kotlinmania.objc2foundation.generated.NSErrorDomain
 import io.github.kotlinmania.objc2foundation.generated.NSURL
+import io.github.kotlinmania.rustlang.core.result.Result
 
 val MTLBinaryArchiveDomain: NSErrorDomain = NSString("MTLBinaryArchiveDomain")
 
@@ -38,9 +40,13 @@ open class MTLBinaryArchiveDescriptor :
     NSObjectProtocol {
     typealias Result = MTLBinaryArchiveDescriptor
 
-    open fun url(): NSURL? = null
+    private var _urlBacking: NSURL? = null
 
-    open fun setUrl(url: NSURL?) {}
+    open fun url(): NSURL? = _urlBacking
+
+    open fun setUrl(url: NSURL?) {
+        _urlBacking = url
+    }
 
     override fun copy(): Any = this
 
@@ -62,4 +68,7 @@ interface MTLBinaryArchive : NSObjectProtocol {
     fun setLabel(label: NSString?)
 
     fun device(): MTLDevice
+
+    fun serializeToURL(url: NSURL): Result<Unit, NSError> =
+        Result.Err(NSError(domain = MTLBinaryArchiveDomain, code = url.hashCode().toLong()))
 }

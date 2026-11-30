@@ -7,7 +7,9 @@ import io.github.kotlinmania.objc2foundation.NSUInteger
 /**
  * The presented callback function protocol.
  */
-typealias MTLDrawablePresentedHandler = (MTLDrawable) -> Unit
+fun interface MTLDrawablePresentedHandler {
+    operator fun invoke(drawable: MTLDrawable)
+}
 
 /**
  * All "drawable" objects (such as those coming from CAMetalLayer) are expected to conform to this protocol.

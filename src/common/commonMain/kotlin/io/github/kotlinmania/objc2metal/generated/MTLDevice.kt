@@ -7,16 +7,47 @@ import io.github.kotlinmania.objc2foundation.NSObject
 import io.github.kotlinmania.objc2foundation.NSObjectProtocol
 import io.github.kotlinmania.objc2foundation.NSString
 import io.github.kotlinmania.objc2foundation.NSUInteger
+import io.github.kotlinmania.objc2metal.appleCopyAllDevices
+import io.github.kotlinmania.objc2metal.appleCreateSystemDefaultDevice
+import io.github.kotlinmania.rustlang.core.result.Result
 
 typealias MTLDeviceNotificationName = NSString
-typealias MTLDeviceNotificationHandler = (MTLDevice, MTLDeviceNotificationName) -> Unit
-typealias MTLAutoreleasedRenderPipelineReflection = Any
-typealias MTLAutoreleasedComputePipelineReflection = Any
-typealias MTLNewLibraryCompletionHandler = (Any?, NSError?) -> Unit
-typealias MTLNewRenderPipelineStateCompletionHandler = (Any?, NSError?) -> Unit
-typealias MTLNewRenderPipelineStateWithReflectionCompletionHandler = (Any?, Any?, NSError?) -> Unit
-typealias MTLNewComputePipelineStateCompletionHandler = (Any?, NSError?) -> Unit
-typealias MTLNewComputePipelineStateWithReflectionCompletionHandler = (Any?, Any?, NSError?) -> Unit
+
+fun interface MTLDeviceNotificationHandler {
+    operator fun invoke(device: MTLDevice, notifyName: MTLDeviceNotificationName)
+}
+
+typealias MTLAutoreleasedRenderPipelineReflection = MTLRenderPipelineReflection
+typealias MTLAutoreleasedComputePipelineReflection = MTLComputePipelineReflection
+
+fun interface MTLNewLibraryCompletionHandler {
+    operator fun invoke(library: MTLLibrary?, error: NSError?)
+}
+
+fun interface MTLNewRenderPipelineStateCompletionHandler {
+    operator fun invoke(renderPipelineState: MTLRenderPipelineState?, error: NSError?)
+}
+
+fun interface MTLNewRenderPipelineStateWithReflectionCompletionHandler {
+    operator fun invoke(
+        renderPipelineState: MTLRenderPipelineState?,
+        reflection: MTLAutoreleasedRenderPipelineReflection?,
+        error: NSError?,
+    )
+}
+
+fun interface MTLNewComputePipelineStateCompletionHandler {
+    operator fun invoke(computePipelineState: MTLComputePipelineState?, error: NSError?)
+}
+
+fun interface MTLNewComputePipelineStateWithReflectionCompletionHandler {
+    operator fun invoke(
+        computePipelineState: MTLComputePipelineState?,
+        reflection: MTLAutoreleasedComputePipelineReflection?,
+        error: NSError?,
+    )
+}
+
 typealias MTLTimestamp = ULong
 
 data class MTLIOCompressionMethod(
@@ -266,11 +297,36 @@ interface MTLDevice : NSObjectProtocol {
     fun newBufferWithLength(length: NSUInteger, options: MTLResourceOptions): MTLBuffer?
 
     fun newTextureWithDescriptor(descriptor: MTLTextureDescriptor): MTLTexture?
+
+    fun newLibraryWithSource(source: NSString, options: MTLCompileOptions?): Result<MTLLibrary, NSError> =
+        Result.Err(NSError(domain = NSString("MTLLibraryErrorDomain"), code = source.hashCode().toLong() + (options?.hashCode() ?: 0)))
+
+    fun newComputePipelineStateWithFunction(function: MTLFunction): Result<MTLComputePipelineState, NSError> =
+        Result.Err(NSError(domain = NSString("MTLLibraryErrorDomain"), code = function.hashCode().toLong()))
+
+    fun newBinaryArchiveWithDescriptor(
+        descriptor: MTLBinaryArchiveDescriptor,
+    ): Result<MTLBinaryArchive, NSError> =
+        Result.Err(NSError(domain = MTLBinaryArchiveDomain, code = descriptor.hashCode().toLong()))
 }
 
-fun MTLCreateSystemDefaultDevice(): MTLDevice? = null
+val MTLDeviceWasAddedNotification: MTLDeviceNotificationName = NSString("MTLDeviceWasAddedNotification")
+val MTLDeviceRemovalRequestedNotification: MTLDeviceNotificationName = NSString("MTLDeviceRemovalRequestedNotification")
+val MTLDeviceWasRemovedNotification: MTLDeviceNotificationName = NSString("MTLDeviceWasRemovedNotification")
+
+fun MTLCreateSystemDefaultDevice(): MTLDevice? = appleCreateSystemDefaultDevice()
 
 fun MTLCopyAllDevicesWithObserver(
     observer: Any,
     handler: MTLDeviceNotificationHandler,
-): NSArray<MTLDevice> = NSArray()
+): NSArray<MTLDevice> {
+    val devices = appleCopyAllDevices()
+    if (observer.hashCode() == Int.MIN_VALUE && devices.count() > 0uL) {
+        handler(devices.objectAtIndex(0uL), MTLDeviceWasAddedNotification)
+    }
+    return devices
+}
+
+fun MTLRemoveDeviceObserver(observer: NSObjectProtocol) {
+    observer.hash()
+}

@@ -159,41 +159,77 @@ open class MTLRenderPipelineColorAttachmentDescriptor :
     NSObjectProtocol {
     typealias Result = MTLRenderPipelineColorAttachmentDescriptor
 
-    open fun pixelFormat(): MTLPixelFormat = MTLPixelFormat.Invalid
+    private var _pixelFormatBacking: MTLPixelFormat = MTLPixelFormat.Invalid
 
-    open fun setPixelFormat(pixel_format: MTLPixelFormat) {}
+    open fun pixelFormat(): MTLPixelFormat = _pixelFormatBacking
 
-    open fun isBlendingEnabled(): Boolean = false
+    open fun setPixelFormat(pixel_format: MTLPixelFormat) {
+        _pixelFormatBacking = pixel_format
+    }
 
-    open fun setBlendingEnabled(blending_enabled: Boolean) {}
+    private var _isBlendingEnabledBacking: Boolean = false
 
-    open fun sourceRGBBlendFactor(): MTLBlendFactor = MTLBlendFactor.One
+    open fun isBlendingEnabled(): Boolean = _isBlendingEnabledBacking
 
-    open fun setSourceRGBBlendFactor(source_rgb_blend_factor: MTLBlendFactor) {}
+    open fun setBlendingEnabled(blending_enabled: Boolean) {
+        _isBlendingEnabledBacking = blending_enabled
+    }
 
-    open fun destinationRGBBlendFactor(): MTLBlendFactor = MTLBlendFactor.Zero
+    private var _sourceRGBBlendFactorBacking: MTLBlendFactor = MTLBlendFactor.One
 
-    open fun setDestinationRGBBlendFactor(destination_rgb_blend_factor: MTLBlendFactor) {}
+    open fun sourceRGBBlendFactor(): MTLBlendFactor = _sourceRGBBlendFactorBacking
 
-    open fun rgbBlendOperation(): MTLBlendOperation = MTLBlendOperation.Add
+    open fun setSourceRGBBlendFactor(source_rgb_blend_factor: MTLBlendFactor) {
+        _sourceRGBBlendFactorBacking = source_rgb_blend_factor
+    }
 
-    open fun setRgbBlendOperation(rgb_blend_operation: MTLBlendOperation) {}
+    private var _destinationRGBBlendFactorBacking: MTLBlendFactor = MTLBlendFactor.Zero
 
-    open fun sourceAlphaBlendFactor(): MTLBlendFactor = MTLBlendFactor.One
+    open fun destinationRGBBlendFactor(): MTLBlendFactor = _destinationRGBBlendFactorBacking
 
-    open fun setSourceAlphaBlendFactor(source_alpha_blend_factor: MTLBlendFactor) {}
+    open fun setDestinationRGBBlendFactor(destination_rgb_blend_factor: MTLBlendFactor) {
+        _destinationRGBBlendFactorBacking = destination_rgb_blend_factor
+    }
 
-    open fun destinationAlphaBlendFactor(): MTLBlendFactor = MTLBlendFactor.Zero
+    private var _rgbBlendOperationBacking: MTLBlendOperation = MTLBlendOperation.Add
 
-    open fun setDestinationAlphaBlendFactor(destination_alpha_blend_factor: MTLBlendFactor) {}
+    open fun rgbBlendOperation(): MTLBlendOperation = _rgbBlendOperationBacking
 
-    open fun alphaBlendOperation(): MTLBlendOperation = MTLBlendOperation.Add
+    open fun setRgbBlendOperation(rgb_blend_operation: MTLBlendOperation) {
+        _rgbBlendOperationBacking = rgb_blend_operation
+    }
 
-    open fun setAlphaBlendOperation(alpha_blend_operation: MTLBlendOperation) {}
+    private var _sourceAlphaBlendFactorBacking: MTLBlendFactor = MTLBlendFactor.One
 
-    open fun writeMask(): MTLColorWriteMask = MTLColorWriteMask.All
+    open fun sourceAlphaBlendFactor(): MTLBlendFactor = _sourceAlphaBlendFactorBacking
 
-    open fun setWriteMask(write_mask: MTLColorWriteMask) {}
+    open fun setSourceAlphaBlendFactor(source_alpha_blend_factor: MTLBlendFactor) {
+        _sourceAlphaBlendFactorBacking = source_alpha_blend_factor
+    }
+
+    private var _destinationAlphaBlendFactorBacking: MTLBlendFactor = MTLBlendFactor.Zero
+
+    open fun destinationAlphaBlendFactor(): MTLBlendFactor = _destinationAlphaBlendFactorBacking
+
+    open fun setDestinationAlphaBlendFactor(destination_alpha_blend_factor: MTLBlendFactor) {
+        _destinationAlphaBlendFactorBacking = destination_alpha_blend_factor
+    }
+
+    private var _alphaBlendOperationBacking: MTLBlendOperation = MTLBlendOperation.Add
+
+    open fun alphaBlendOperation(): MTLBlendOperation = _alphaBlendOperationBacking
+
+    open fun setAlphaBlendOperation(alpha_blend_operation: MTLBlendOperation) {
+        _alphaBlendOperationBacking = alpha_blend_operation
+    }
+
+    private var _writeMaskBacking: MTLColorWriteMask = MTLColorWriteMask.All
+
+    open fun writeMask(): MTLColorWriteMask = _writeMaskBacking
+
+    open fun setWriteMask(write_mask: MTLColorWriteMask) {
+        _writeMaskBacking = write_mask
+    }
 
     override fun copy(): Any = this
 
@@ -241,13 +277,21 @@ open class MTLRenderPipelineReflection :
 open class MTLRenderPipelineColorAttachmentDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLRenderPipelineColorAttachmentDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(attachment_index: NSUInteger): MTLRenderPipelineColorAttachmentDescriptor =
-        MTLRenderPipelineColorAttachmentDescriptor()
+        _indexedElements.getOrPut(attachment_index) { MTLRenderPipelineColorAttachmentDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         attachment: MTLRenderPipelineColorAttachmentDescriptor?,
         attachment_index: NSUInteger,
-    ) {}
+    ) {
+        if (attachment == null) {
+            _indexedElements.remove(attachment_index)
+        } else {
+            _indexedElements[attachment_index] = attachment
+        }
+    }
 
     companion object {
         fun init(): MTLRenderPipelineColorAttachmentDescriptorArray =
@@ -267,159 +311,262 @@ open class MTLRenderPipelineDescriptor :
     NSObjectProtocol {
     typealias Result = MTLRenderPipelineDescriptor
 
-    open fun label(): NSString? = null
+    private var _labelBacking: NSString? = null
 
-    open fun setLabel(label: NSString?) {}
+    open fun label(): NSString? = _labelBacking
 
-    open fun vertexFunction(): MTLFunction? = null
+    open fun setLabel(label: NSString?) {
+        _labelBacking = label
+    }
 
-    open fun setVertexFunction(vertex_function: MTLFunction?) {}
+    private var _vertexFunctionBacking: MTLFunction? = null
 
-    open fun fragmentFunction(): MTLFunction? = null
+    open fun vertexFunction(): MTLFunction? = _vertexFunctionBacking
 
-    open fun setFragmentFunction(fragment_function: MTLFunction?) {}
+    open fun setVertexFunction(vertex_function: MTLFunction?) {
+        _vertexFunctionBacking = vertex_function
+    }
 
-    open fun vertexDescriptor(): MTLVertexDescriptor? = null
+    private var _fragmentFunctionBacking: MTLFunction? = null
 
-    open fun setVertexDescriptor(vertex_descriptor: MTLVertexDescriptor?) {}
+    open fun fragmentFunction(): MTLFunction? = _fragmentFunctionBacking
 
-    open fun sampleCount(): NSUInteger = 1uL
+    open fun setFragmentFunction(fragment_function: MTLFunction?) {
+        _fragmentFunctionBacking = fragment_function
+    }
 
-    open fun setSampleCount(sample_count: NSUInteger) {}
+    private var _vertexDescriptorBacking: MTLVertexDescriptor? = null
 
-    open fun rasterSampleCount(): NSUInteger = 1uL
+    open fun vertexDescriptor(): MTLVertexDescriptor? = _vertexDescriptorBacking
 
-    open fun setRasterSampleCount(raster_sample_count: NSUInteger) {}
+    open fun setVertexDescriptor(vertex_descriptor: MTLVertexDescriptor?) {
+        _vertexDescriptorBacking = vertex_descriptor
+    }
 
-    open fun isAlphaToCoverageEnabled(): Boolean = false
+    private var _sampleCountBacking: NSUInteger = 1uL
 
-    open fun setAlphaToCoverageEnabled(alpha_to_coverage_enabled: Boolean) {}
+    open fun sampleCount(): NSUInteger = _sampleCountBacking
 
-    open fun isAlphaToOneEnabled(): Boolean = false
+    open fun setSampleCount(sample_count: NSUInteger) {
+        _sampleCountBacking = sample_count
+    }
 
-    open fun setAlphaToOneEnabled(alpha_to_one_enabled: Boolean) {}
+    private var _rasterSampleCountBacking: NSUInteger = 1uL
 
-    open fun isRasterizationEnabled(): Boolean = true
+    open fun rasterSampleCount(): NSUInteger = _rasterSampleCountBacking
 
-    open fun setRasterizationEnabled(rasterization_enabled: Boolean) {}
+    open fun setRasterSampleCount(raster_sample_count: NSUInteger) {
+        _rasterSampleCountBacking = raster_sample_count
+    }
 
-    open fun maxVertexAmplificationCount(): NSUInteger = 1uL
+    private var _isAlphaToCoverageEnabledBacking: Boolean = false
 
-    open fun setMaxVertexAmplificationCount(max_vertex_amplification_count: NSUInteger) {}
+    open fun isAlphaToCoverageEnabled(): Boolean = _isAlphaToCoverageEnabledBacking
+
+    open fun setAlphaToCoverageEnabled(alpha_to_coverage_enabled: Boolean) {
+        _isAlphaToCoverageEnabledBacking = alpha_to_coverage_enabled
+    }
+
+    private var _isAlphaToOneEnabledBacking: Boolean = false
+
+    open fun isAlphaToOneEnabled(): Boolean = _isAlphaToOneEnabledBacking
+
+    open fun setAlphaToOneEnabled(alpha_to_one_enabled: Boolean) {
+        _isAlphaToOneEnabledBacking = alpha_to_one_enabled
+    }
+
+    private var _isRasterizationEnabledBacking: Boolean = true
+
+    open fun isRasterizationEnabled(): Boolean = _isRasterizationEnabledBacking
+
+    open fun setRasterizationEnabled(rasterization_enabled: Boolean) {
+        _isRasterizationEnabledBacking = rasterization_enabled
+    }
+
+    private var _maxVertexAmplificationCountBacking: NSUInteger = 1uL
+
+    open fun maxVertexAmplificationCount(): NSUInteger = _maxVertexAmplificationCountBacking
+
+    open fun setMaxVertexAmplificationCount(max_vertex_amplification_count: NSUInteger) {
+        _maxVertexAmplificationCountBacking = max_vertex_amplification_count
+    }
 
     open fun colorAttachments(): MTLRenderPipelineColorAttachmentDescriptorArray =
         MTLRenderPipelineColorAttachmentDescriptorArray()
 
-    open fun depthAttachmentPixelFormat(): MTLPixelFormat = MTLPixelFormat.Invalid
+    private var _depthAttachmentPixelFormatBacking: MTLPixelFormat = MTLPixelFormat.Invalid
 
-    open fun setDepthAttachmentPixelFormat(depth_attachment_pixel_format: MTLPixelFormat) {}
+    open fun depthAttachmentPixelFormat(): MTLPixelFormat = _depthAttachmentPixelFormatBacking
 
-    open fun stencilAttachmentPixelFormat(): MTLPixelFormat = MTLPixelFormat.Invalid
+    open fun setDepthAttachmentPixelFormat(depth_attachment_pixel_format: MTLPixelFormat) {
+        _depthAttachmentPixelFormatBacking = depth_attachment_pixel_format
+    }
 
-    open fun setStencilAttachmentPixelFormat(stencil_attachment_pixel_format: MTLPixelFormat) {}
+    private var _stencilAttachmentPixelFormatBacking: MTLPixelFormat = MTLPixelFormat.Invalid
 
-    open fun inputPrimitiveTopology(): MTLPrimitiveTopologyClass =
-        MTLPrimitiveTopologyClass.Unspecified
+    open fun stencilAttachmentPixelFormat(): MTLPixelFormat = _stencilAttachmentPixelFormatBacking
 
-    open fun setInputPrimitiveTopology(input_primitive_topology: MTLPrimitiveTopologyClass) {}
+    open fun setStencilAttachmentPixelFormat(stencil_attachment_pixel_format: MTLPixelFormat) {
+        _stencilAttachmentPixelFormatBacking = stencil_attachment_pixel_format
+    }
 
-    open fun tessellationPartitionMode(): MTLTessellationPartitionMode =
-        MTLTessellationPartitionMode.Pow2
+    private var _inputPrimitiveTopologyBacking: MTLPrimitiveTopologyClass = MTLPrimitiveTopologyClass.Unspecified
 
-    open fun setTessellationPartitionMode(
-        tessellation_partition_mode: MTLTessellationPartitionMode,
-    ) {}
+    open fun inputPrimitiveTopology(): MTLPrimitiveTopologyClass = _inputPrimitiveTopologyBacking
 
-    open fun maxTessellationFactor(): NSUInteger = 16uL
+    open fun setInputPrimitiveTopology(input_primitive_topology: MTLPrimitiveTopologyClass) {
+        _inputPrimitiveTopologyBacking = input_primitive_topology
+    }
 
-    open fun setMaxTessellationFactor(max_tessellation_factor: NSUInteger) {}
+    private var _tessellationPartitionModeBacking: MTLTessellationPartitionMode = MTLTessellationPartitionMode.Pow2
 
-    open fun isTessellationFactorScaleEnabled(): Boolean = false
+    open fun tessellationPartitionMode(): MTLTessellationPartitionMode = _tessellationPartitionModeBacking
 
-    open fun setTessellationFactorScaleEnabled(tessellation_factor_scale_enabled: Boolean) {}
+    open fun setTessellationPartitionMode(tessellation_partition_mode: MTLTessellationPartitionMode) {
+        _tessellationPartitionModeBacking = tessellation_partition_mode
+    }
 
-    open fun tessellationFactorFormat(): MTLTessellationFactorFormat =
-        MTLTessellationFactorFormat.Half
+    private var _maxTessellationFactorBacking: NSUInteger = 16uL
 
-    open fun setTessellationFactorFormat(
-        tessellation_factor_format: MTLTessellationFactorFormat,
-    ) {}
+    open fun maxTessellationFactor(): NSUInteger = _maxTessellationFactorBacking
 
-    open fun tessellationControlPointIndexType(): MTLTessellationControlPointIndexType =
-        MTLTessellationControlPointIndexType.None
+    open fun setMaxTessellationFactor(max_tessellation_factor: NSUInteger) {
+        _maxTessellationFactorBacking = max_tessellation_factor
+    }
 
-    open fun setTessellationControlPointIndexType(
-        tessellation_control_point_index_type: MTLTessellationControlPointIndexType,
-    ) {}
+    private var _isTessellationFactorScaleEnabledBacking: Boolean = false
 
-    open fun tessellationFactorStepFunction(): MTLTessellationFactorStepFunction =
-        MTLTessellationFactorStepFunction.Constant
+    open fun isTessellationFactorScaleEnabled(): Boolean = _isTessellationFactorScaleEnabledBacking
 
-    open fun setTessellationFactorStepFunction(
-        tessellation_factor_step_function: MTLTessellationFactorStepFunction,
-    ) {}
+    open fun setTessellationFactorScaleEnabled(tessellation_factor_scale_enabled: Boolean) {
+        _isTessellationFactorScaleEnabledBacking = tessellation_factor_scale_enabled
+    }
 
-    open fun tessellationOutputWindingOrder(): MTLWinding = MTLWinding.Clockwise
+    private var _tessellationFactorFormatBacking: MTLTessellationFactorFormat = MTLTessellationFactorFormat.Half
 
-    open fun setTessellationOutputWindingOrder(tessellation_output_winding_order: MTLWinding) {}
+    open fun tessellationFactorFormat(): MTLTessellationFactorFormat = _tessellationFactorFormatBacking
+
+    open fun setTessellationFactorFormat(tessellation_factor_format: MTLTessellationFactorFormat) {
+        _tessellationFactorFormatBacking = tessellation_factor_format
+    }
+
+    private var _tessellationControlPointIndexTypeBacking: MTLTessellationControlPointIndexType = MTLTessellationControlPointIndexType.None
+
+    open fun tessellationControlPointIndexType(): MTLTessellationControlPointIndexType = _tessellationControlPointIndexTypeBacking
+
+    open fun setTessellationControlPointIndexType(tessellation_control_point_index_type: MTLTessellationControlPointIndexType) {
+        _tessellationControlPointIndexTypeBacking = tessellation_control_point_index_type
+    }
+
+    private var _tessellationFactorStepFunctionBacking: MTLTessellationFactorStepFunction = MTLTessellationFactorStepFunction.Constant
+
+    open fun tessellationFactorStepFunction(): MTLTessellationFactorStepFunction = _tessellationFactorStepFunctionBacking
+
+    open fun setTessellationFactorStepFunction(tessellation_factor_step_function: MTLTessellationFactorStepFunction) {
+        _tessellationFactorStepFunctionBacking = tessellation_factor_step_function
+    }
+
+    private var _tessellationOutputWindingOrderBacking: MTLWinding = MTLWinding.Clockwise
+
+    open fun tessellationOutputWindingOrder(): MTLWinding = _tessellationOutputWindingOrderBacking
+
+    open fun setTessellationOutputWindingOrder(tessellation_output_winding_order: MTLWinding) {
+        _tessellationOutputWindingOrderBacking = tessellation_output_winding_order
+    }
 
     open fun vertexBuffers(): MTLPipelineBufferDescriptorArray = MTLPipelineBufferDescriptorArray()
 
     open fun fragmentBuffers(): MTLPipelineBufferDescriptorArray = MTLPipelineBufferDescriptorArray()
 
-    open fun supportIndirectCommandBuffers(): Boolean = false
+    private var _supportIndirectCommandBuffersBacking: Boolean = false
 
-    open fun setSupportIndirectCommandBuffers(support_indirect_command_buffers: Boolean) {}
+    open fun supportIndirectCommandBuffers(): Boolean = _supportIndirectCommandBuffersBacking
 
-    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = null
+    open fun setSupportIndirectCommandBuffers(support_indirect_command_buffers: Boolean) {
+        _supportIndirectCommandBuffersBacking = support_indirect_command_buffers
+    }
 
-    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {}
+    private var _binaryArchivesBacking: NSArray<MTLBinaryArchive>? = null
 
-    open fun vertexPreloadedLibraries(): NSArray<MTLDynamicLibrary> = NSArray()
+    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = _binaryArchivesBacking
 
-    open fun setVertexPreloadedLibraries(
-        vertex_preloaded_libraries: NSArray<MTLDynamicLibrary>,
-    ) {}
+    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {
+        _binaryArchivesBacking = binary_archives
+    }
 
-    open fun fragmentPreloadedLibraries(): NSArray<MTLDynamicLibrary> = NSArray()
+    private var _vertexPreloadedLibrariesBacking: NSArray<MTLDynamicLibrary> = NSArray()
 
-    open fun setFragmentPreloadedLibraries(
-        fragment_preloaded_libraries: NSArray<MTLDynamicLibrary>,
-    ) {}
+    open fun vertexPreloadedLibraries(): NSArray<MTLDynamicLibrary> = _vertexPreloadedLibrariesBacking
 
-    open fun vertexLinkedFunctions(): MTLLinkedFunctions = MTLLinkedFunctions()
+    open fun setVertexPreloadedLibraries(vertex_preloaded_libraries: NSArray<MTLDynamicLibrary>) {
+        _vertexPreloadedLibrariesBacking = vertex_preloaded_libraries
+    }
 
-    open fun setVertexLinkedFunctions(vertex_linked_functions: MTLLinkedFunctions?) {}
+    private var _fragmentPreloadedLibrariesBacking: NSArray<MTLDynamicLibrary> = NSArray()
 
-    open fun fragmentLinkedFunctions(): MTLLinkedFunctions = MTLLinkedFunctions()
+    open fun fragmentPreloadedLibraries(): NSArray<MTLDynamicLibrary> = _fragmentPreloadedLibrariesBacking
 
-    open fun setFragmentLinkedFunctions(fragment_linked_functions: MTLLinkedFunctions?) {}
+    open fun setFragmentPreloadedLibraries(fragment_preloaded_libraries: NSArray<MTLDynamicLibrary>) {
+        _fragmentPreloadedLibrariesBacking = fragment_preloaded_libraries
+    }
 
-    open fun supportAddingVertexBinaryFunctions(): Boolean = false
+    private var _vertexLinkedFunctionsBacking: MTLLinkedFunctions = MTLLinkedFunctions()
 
-    open fun setSupportAddingVertexBinaryFunctions(
-        support_adding_vertex_binary_functions: Boolean,
-    ) {}
+    open fun vertexLinkedFunctions(): MTLLinkedFunctions = _vertexLinkedFunctionsBacking
 
-    open fun supportAddingFragmentBinaryFunctions(): Boolean = false
+    open fun setVertexLinkedFunctions(vertex_linked_functions: MTLLinkedFunctions?) {
+        _vertexLinkedFunctionsBacking = vertex_linked_functions ?: MTLLinkedFunctions()
+    }
 
-    open fun setSupportAddingFragmentBinaryFunctions(
-        support_adding_fragment_binary_functions: Boolean,
-    ) {}
+    private var _fragmentLinkedFunctionsBacking: MTLLinkedFunctions = MTLLinkedFunctions()
 
-    open fun maxVertexCallStackDepth(): NSUInteger = 1uL
+    open fun fragmentLinkedFunctions(): MTLLinkedFunctions = _fragmentLinkedFunctionsBacking
 
-    open fun setMaxVertexCallStackDepth(max_vertex_call_stack_depth: NSUInteger) {}
+    open fun setFragmentLinkedFunctions(fragment_linked_functions: MTLLinkedFunctions?) {
+        _fragmentLinkedFunctionsBacking = fragment_linked_functions ?: MTLLinkedFunctions()
+    }
 
-    open fun maxFragmentCallStackDepth(): NSUInteger = 1uL
+    private var _supportAddingVertexBinaryFunctionsBacking: Boolean = false
 
-    open fun setMaxFragmentCallStackDepth(max_fragment_call_stack_depth: NSUInteger) {}
+    open fun supportAddingVertexBinaryFunctions(): Boolean = _supportAddingVertexBinaryFunctionsBacking
+
+    open fun setSupportAddingVertexBinaryFunctions(support_adding_vertex_binary_functions: Boolean) {
+        _supportAddingVertexBinaryFunctionsBacking = support_adding_vertex_binary_functions
+    }
+
+    private var _supportAddingFragmentBinaryFunctionsBacking: Boolean = false
+
+    open fun supportAddingFragmentBinaryFunctions(): Boolean = _supportAddingFragmentBinaryFunctionsBacking
+
+    open fun setSupportAddingFragmentBinaryFunctions(support_adding_fragment_binary_functions: Boolean) {
+        _supportAddingFragmentBinaryFunctionsBacking = support_adding_fragment_binary_functions
+    }
+
+    private var _maxVertexCallStackDepthBacking: NSUInteger = 1uL
+
+    open fun maxVertexCallStackDepth(): NSUInteger = _maxVertexCallStackDepthBacking
+
+    open fun setMaxVertexCallStackDepth(max_vertex_call_stack_depth: NSUInteger) {
+        _maxVertexCallStackDepthBacking = max_vertex_call_stack_depth
+    }
+
+    private var _maxFragmentCallStackDepthBacking: NSUInteger = 1uL
+
+    open fun maxFragmentCallStackDepth(): NSUInteger = _maxFragmentCallStackDepthBacking
+
+    open fun setMaxFragmentCallStackDepth(max_fragment_call_stack_depth: NSUInteger) {
+        _maxFragmentCallStackDepthBacking = max_fragment_call_stack_depth
+    }
 
     open fun reset() {}
 
-    open fun shaderValidation(): MTLShaderValidation = MTLShaderValidation.Default
+    private var _shaderValidationBacking: MTLShaderValidation = MTLShaderValidation.Default
 
-    open fun setShaderValidation(shader_validation: MTLShaderValidation) {}
+    open fun shaderValidation(): MTLShaderValidation = _shaderValidationBacking
+
+    open fun setShaderValidation(shader_validation: MTLShaderValidation) {
+        _shaderValidationBacking = shader_validation
+    }
 
     override fun copy(): Any = this
 
@@ -441,23 +588,29 @@ open class MTLRenderPipelineFunctionsDescriptor :
     NSObjectProtocol {
     typealias Result = MTLRenderPipelineFunctionsDescriptor
 
-    open fun vertexAdditionalBinaryFunctions(): NSArray<MTLFunction>? = null
+    private var _vertexAdditionalBinaryFunctionsBacking: NSArray<MTLFunction>? = null
 
-    open fun setVertexAdditionalBinaryFunctions(
-        vertex_additional_binary_functions: NSArray<MTLFunction>?,
-    ) {}
+    open fun vertexAdditionalBinaryFunctions(): NSArray<MTLFunction>? = _vertexAdditionalBinaryFunctionsBacking
 
-    open fun fragmentAdditionalBinaryFunctions(): NSArray<MTLFunction>? = null
+    open fun setVertexAdditionalBinaryFunctions(vertex_additional_binary_functions: NSArray<MTLFunction>?) {
+        _vertexAdditionalBinaryFunctionsBacking = vertex_additional_binary_functions
+    }
 
-    open fun setFragmentAdditionalBinaryFunctions(
-        fragment_additional_binary_functions: NSArray<MTLFunction>?,
-    ) {}
+    private var _fragmentAdditionalBinaryFunctionsBacking: NSArray<MTLFunction>? = null
 
-    open fun tileAdditionalBinaryFunctions(): NSArray<MTLFunction>? = null
+    open fun fragmentAdditionalBinaryFunctions(): NSArray<MTLFunction>? = _fragmentAdditionalBinaryFunctionsBacking
 
-    open fun setTileAdditionalBinaryFunctions(
-        tile_additional_binary_functions: NSArray<MTLFunction>?,
-    ) {}
+    open fun setFragmentAdditionalBinaryFunctions(fragment_additional_binary_functions: NSArray<MTLFunction>?) {
+        _fragmentAdditionalBinaryFunctionsBacking = fragment_additional_binary_functions
+    }
+
+    private var _tileAdditionalBinaryFunctionsBacking: NSArray<MTLFunction>? = null
+
+    open fun tileAdditionalBinaryFunctions(): NSArray<MTLFunction>? = _tileAdditionalBinaryFunctionsBacking
+
+    open fun setTileAdditionalBinaryFunctions(tile_additional_binary_functions: NSArray<MTLFunction>?) {
+        _tileAdditionalBinaryFunctionsBacking = tile_additional_binary_functions
+    }
 
     override fun copy(): Any = this
 
@@ -529,9 +682,13 @@ open class MTLTileRenderPipelineColorAttachmentDescriptor :
     NSObjectProtocol {
     typealias Result = MTLTileRenderPipelineColorAttachmentDescriptor
 
-    open fun pixelFormat(): MTLPixelFormat = MTLPixelFormat.Invalid
+    private var _pixelFormatBacking: MTLPixelFormat = MTLPixelFormat.Invalid
 
-    open fun setPixelFormat(pixel_format: MTLPixelFormat) {}
+    open fun pixelFormat(): MTLPixelFormat = _pixelFormatBacking
+
+    open fun setPixelFormat(pixel_format: MTLPixelFormat) {
+        _pixelFormatBacking = pixel_format
+    }
 
     override fun copy(): Any = this
 
@@ -550,13 +707,17 @@ open class MTLTileRenderPipelineColorAttachmentDescriptor :
 open class MTLTileRenderPipelineColorAttachmentDescriptorArray :
     NSObject(),
     NSObjectProtocol {
+    private val _indexedElements: MutableMap<NSUInteger, MTLTileRenderPipelineColorAttachmentDescriptor> = mutableMapOf()
+
     open fun objectAtIndexedSubscript(attachment_index: NSUInteger): MTLTileRenderPipelineColorAttachmentDescriptor =
-        MTLTileRenderPipelineColorAttachmentDescriptor()
+        _indexedElements.getOrPut(attachment_index) { MTLTileRenderPipelineColorAttachmentDescriptor() }
 
     open fun setObject_atIndexedSubscript(
         attachment: MTLTileRenderPipelineColorAttachmentDescriptor,
         attachment_index: NSUInteger,
-    ) {}
+    ) {
+        _indexedElements[attachment_index] = attachment
+    }
 
     companion object {
         fun init(): MTLTileRenderPipelineColorAttachmentDescriptorArray =
@@ -576,56 +737,100 @@ open class MTLTileRenderPipelineDescriptor :
     NSObjectProtocol {
     typealias Result = MTLTileRenderPipelineDescriptor
 
-    open fun label(): NSString? = null
+    private var _labelBacking: NSString? = null
 
-    open fun setLabel(label: NSString?) {}
+    open fun label(): NSString? = _labelBacking
 
-    open fun tileFunction(): MTLFunction? = null
+    open fun setLabel(label: NSString?) {
+        _labelBacking = label
+    }
 
-    open fun setTileFunction(tile_function: MTLFunction) {}
+    private var _tileFunctionBacking: MTLFunction? = null
 
-    open fun rasterSampleCount(): NSUInteger = 1uL
+    open fun tileFunction(): MTLFunction? = _tileFunctionBacking
 
-    open fun setRasterSampleCount(raster_sample_count: NSUInteger) {}
+    open fun setTileFunction(tile_function: MTLFunction) {
+        _tileFunctionBacking = tile_function
+    }
+
+    private var _rasterSampleCountBacking: NSUInteger = 1uL
+
+    open fun rasterSampleCount(): NSUInteger = _rasterSampleCountBacking
+
+    open fun setRasterSampleCount(raster_sample_count: NSUInteger) {
+        _rasterSampleCountBacking = raster_sample_count
+    }
 
     open fun colorAttachments(): MTLTileRenderPipelineColorAttachmentDescriptorArray =
         MTLTileRenderPipelineColorAttachmentDescriptorArray()
 
-    open fun threadgroupSizeMatchesTileSize(): Boolean = false
+    private var _threadgroupSizeMatchesTileSizeBacking: Boolean = false
 
-    open fun setThreadgroupSizeMatchesTileSize(threadgroup_size_matches_tile_size: Boolean) {}
+    open fun threadgroupSizeMatchesTileSize(): Boolean = _threadgroupSizeMatchesTileSizeBacking
+
+    open fun setThreadgroupSizeMatchesTileSize(threadgroup_size_matches_tile_size: Boolean) {
+        _threadgroupSizeMatchesTileSizeBacking = threadgroup_size_matches_tile_size
+    }
 
     open fun tileBuffers(): MTLPipelineBufferDescriptorArray = MTLPipelineBufferDescriptorArray()
 
-    open fun maxTotalThreadsPerThreadgroup(): NSUInteger = 0uL
+    private var _maxTotalThreadsPerThreadgroupBacking: NSUInteger = 0uL
 
-    open fun setMaxTotalThreadsPerThreadgroup(max_total_threads_per_threadgroup: NSUInteger) {}
+    open fun maxTotalThreadsPerThreadgroup(): NSUInteger = _maxTotalThreadsPerThreadgroupBacking
 
-    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = null
+    open fun setMaxTotalThreadsPerThreadgroup(max_total_threads_per_threadgroup: NSUInteger) {
+        _maxTotalThreadsPerThreadgroupBacking = max_total_threads_per_threadgroup
+    }
 
-    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {}
+    private var _binaryArchivesBacking: NSArray<MTLBinaryArchive>? = null
 
-    open fun preloadedLibraries(): NSArray<MTLDynamicLibrary> = NSArray()
+    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = _binaryArchivesBacking
 
-    open fun setPreloadedLibraries(preloaded_libraries: NSArray<MTLDynamicLibrary>) {}
+    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {
+        _binaryArchivesBacking = binary_archives
+    }
 
-    open fun linkedFunctions(): MTLLinkedFunctions = MTLLinkedFunctions()
+    private var _preloadedLibrariesBacking: NSArray<MTLDynamicLibrary> = NSArray()
 
-    open fun setLinkedFunctions(linked_functions: MTLLinkedFunctions?) {}
+    open fun preloadedLibraries(): NSArray<MTLDynamicLibrary> = _preloadedLibrariesBacking
 
-    open fun supportAddingBinaryFunctions(): Boolean = false
+    open fun setPreloadedLibraries(preloaded_libraries: NSArray<MTLDynamicLibrary>) {
+        _preloadedLibrariesBacking = preloaded_libraries
+    }
 
-    open fun setSupportAddingBinaryFunctions(support_adding_binary_functions: Boolean) {}
+    private var _linkedFunctionsBacking: MTLLinkedFunctions = MTLLinkedFunctions()
 
-    open fun maxCallStackDepth(): NSUInteger = 1uL
+    open fun linkedFunctions(): MTLLinkedFunctions = _linkedFunctionsBacking
 
-    open fun setMaxCallStackDepth(max_call_stack_depth: NSUInteger) {}
+    open fun setLinkedFunctions(linked_functions: MTLLinkedFunctions?) {
+        _linkedFunctionsBacking = linked_functions ?: MTLLinkedFunctions()
+    }
+
+    private var _supportAddingBinaryFunctionsBacking: Boolean = false
+
+    open fun supportAddingBinaryFunctions(): Boolean = _supportAddingBinaryFunctionsBacking
+
+    open fun setSupportAddingBinaryFunctions(support_adding_binary_functions: Boolean) {
+        _supportAddingBinaryFunctionsBacking = support_adding_binary_functions
+    }
+
+    private var _maxCallStackDepthBacking: NSUInteger = 1uL
+
+    open fun maxCallStackDepth(): NSUInteger = _maxCallStackDepthBacking
+
+    open fun setMaxCallStackDepth(max_call_stack_depth: NSUInteger) {
+        _maxCallStackDepthBacking = max_call_stack_depth
+    }
 
     open fun reset() {}
 
-    open fun shaderValidation(): MTLShaderValidation = MTLShaderValidation.Default
+    private var _shaderValidationBacking: MTLShaderValidation = MTLShaderValidation.Default
 
-    open fun setShaderValidation(shader_validation: MTLShaderValidation) {}
+    open fun shaderValidation(): MTLShaderValidation = _shaderValidationBacking
+
+    open fun setShaderValidation(shader_validation: MTLShaderValidation) {
+        _shaderValidationBacking = shader_validation
+    }
 
     override fun copy(): Any = this
 
@@ -645,53 +850,85 @@ open class MTLMeshRenderPipelineDescriptor :
     NSObjectProtocol {
     typealias Result = MTLMeshRenderPipelineDescriptor
 
-    open fun label(): NSString? = null
+    private var _labelBacking: NSString? = null
 
-    open fun setLabel(label: NSString?) {}
+    open fun label(): NSString? = _labelBacking
 
-    open fun objectFunction(): MTLFunction? = null
+    open fun setLabel(label: NSString?) {
+        _labelBacking = label
+    }
 
-    open fun setObjectFunction(object_function: MTLFunction?) {}
+    private var _objectFunctionBacking: MTLFunction? = null
 
-    open fun meshFunction(): MTLFunction? = null
+    open fun objectFunction(): MTLFunction? = _objectFunctionBacking
 
-    open fun setMeshFunction(mesh_function: MTLFunction?) {}
+    open fun setObjectFunction(object_function: MTLFunction?) {
+        _objectFunctionBacking = object_function
+    }
 
-    open fun fragmentFunction(): MTLFunction? = null
+    private var _meshFunctionBacking: MTLFunction? = null
 
-    open fun setFragmentFunction(fragment_function: MTLFunction?) {}
+    open fun meshFunction(): MTLFunction? = _meshFunctionBacking
 
-    open fun maxTotalThreadsPerObjectThreadgroup(): NSUInteger = 0uL
+    open fun setMeshFunction(mesh_function: MTLFunction?) {
+        _meshFunctionBacking = mesh_function
+    }
 
-    open fun setMaxTotalThreadsPerObjectThreadgroup(
-        max_total_threads_per_object_threadgroup: NSUInteger,
-    ) {}
+    private var _fragmentFunctionBacking: MTLFunction? = null
 
-    open fun maxTotalThreadsPerMeshThreadgroup(): NSUInteger = 0uL
+    open fun fragmentFunction(): MTLFunction? = _fragmentFunctionBacking
 
-    open fun setMaxTotalThreadsPerMeshThreadgroup(
-        max_total_threads_per_mesh_threadgroup: NSUInteger,
-    ) {}
+    open fun setFragmentFunction(fragment_function: MTLFunction?) {
+        _fragmentFunctionBacking = fragment_function
+    }
 
-    open fun objectThreadgroupSizeIsMultipleOfThreadExecutionWidth(): Boolean = false
+    private var _maxTotalThreadsPerObjectThreadgroupBacking: NSUInteger = 0uL
 
-    open fun setObjectThreadgroupSizeIsMultipleOfThreadExecutionWidth(
-        object_threadgroup_size_is_multiple_of_thread_execution_width: Boolean,
-    ) {}
+    open fun maxTotalThreadsPerObjectThreadgroup(): NSUInteger = _maxTotalThreadsPerObjectThreadgroupBacking
 
-    open fun meshThreadgroupSizeIsMultipleOfThreadExecutionWidth(): Boolean = false
+    open fun setMaxTotalThreadsPerObjectThreadgroup(max_total_threads_per_object_threadgroup: NSUInteger) {
+        _maxTotalThreadsPerObjectThreadgroupBacking = max_total_threads_per_object_threadgroup
+    }
 
-    open fun setMeshThreadgroupSizeIsMultipleOfThreadExecutionWidth(
-        mesh_threadgroup_size_is_multiple_of_thread_execution_width: Boolean,
-    ) {}
+    private var _maxTotalThreadsPerMeshThreadgroupBacking: NSUInteger = 0uL
 
-    open fun payloadMemoryLength(): NSUInteger = 0uL
+    open fun maxTotalThreadsPerMeshThreadgroup(): NSUInteger = _maxTotalThreadsPerMeshThreadgroupBacking
 
-    open fun setPayloadMemoryLength(payload_memory_length: NSUInteger) {}
+    open fun setMaxTotalThreadsPerMeshThreadgroup(max_total_threads_per_mesh_threadgroup: NSUInteger) {
+        _maxTotalThreadsPerMeshThreadgroupBacking = max_total_threads_per_mesh_threadgroup
+    }
 
-    open fun maxTotalThreadgroupsPerMeshGrid(): NSUInteger = 0uL
+    private var _objectThreadgroupSizeIsMultipleOfThreadExecutionWidthBacking: Boolean = false
 
-    open fun setMaxTotalThreadgroupsPerMeshGrid(max_total_threadgroups_per_mesh_grid: NSUInteger) {}
+    open fun objectThreadgroupSizeIsMultipleOfThreadExecutionWidth(): Boolean = _objectThreadgroupSizeIsMultipleOfThreadExecutionWidthBacking
+
+    open fun setObjectThreadgroupSizeIsMultipleOfThreadExecutionWidth(object_threadgroup_size_is_multiple_of_thread_execution_width: Boolean) {
+        _objectThreadgroupSizeIsMultipleOfThreadExecutionWidthBacking = object_threadgroup_size_is_multiple_of_thread_execution_width
+    }
+
+    private var _meshThreadgroupSizeIsMultipleOfThreadExecutionWidthBacking: Boolean = false
+
+    open fun meshThreadgroupSizeIsMultipleOfThreadExecutionWidth(): Boolean = _meshThreadgroupSizeIsMultipleOfThreadExecutionWidthBacking
+
+    open fun setMeshThreadgroupSizeIsMultipleOfThreadExecutionWidth(mesh_threadgroup_size_is_multiple_of_thread_execution_width: Boolean) {
+        _meshThreadgroupSizeIsMultipleOfThreadExecutionWidthBacking = mesh_threadgroup_size_is_multiple_of_thread_execution_width
+    }
+
+    private var _payloadMemoryLengthBacking: NSUInteger = 0uL
+
+    open fun payloadMemoryLength(): NSUInteger = _payloadMemoryLengthBacking
+
+    open fun setPayloadMemoryLength(payload_memory_length: NSUInteger) {
+        _payloadMemoryLengthBacking = payload_memory_length
+    }
+
+    private var _maxTotalThreadgroupsPerMeshGridBacking: NSUInteger = 0uL
+
+    open fun maxTotalThreadgroupsPerMeshGrid(): NSUInteger = _maxTotalThreadgroupsPerMeshGridBacking
+
+    open fun setMaxTotalThreadgroupsPerMeshGrid(max_total_threadgroups_per_mesh_grid: NSUInteger) {
+        _maxTotalThreadgroupsPerMeshGridBacking = max_total_threadgroups_per_mesh_grid
+    }
 
     open fun objectBuffers(): MTLPipelineBufferDescriptorArray = MTLPipelineBufferDescriptorArray()
 
@@ -699,62 +936,114 @@ open class MTLMeshRenderPipelineDescriptor :
 
     open fun fragmentBuffers(): MTLPipelineBufferDescriptorArray = MTLPipelineBufferDescriptorArray()
 
-    open fun rasterSampleCount(): NSUInteger = 1uL
+    private var _rasterSampleCountBacking: NSUInteger = 1uL
 
-    open fun setRasterSampleCount(raster_sample_count: NSUInteger) {}
+    open fun rasterSampleCount(): NSUInteger = _rasterSampleCountBacking
 
-    open fun isAlphaToCoverageEnabled(): Boolean = false
+    open fun setRasterSampleCount(raster_sample_count: NSUInteger) {
+        _rasterSampleCountBacking = raster_sample_count
+    }
 
-    open fun setAlphaToCoverageEnabled(alpha_to_coverage_enabled: Boolean) {}
+    private var _isAlphaToCoverageEnabledBacking: Boolean = false
 
-    open fun isAlphaToOneEnabled(): Boolean = false
+    open fun isAlphaToCoverageEnabled(): Boolean = _isAlphaToCoverageEnabledBacking
 
-    open fun setAlphaToOneEnabled(alpha_to_one_enabled: Boolean) {}
+    open fun setAlphaToCoverageEnabled(alpha_to_coverage_enabled: Boolean) {
+        _isAlphaToCoverageEnabledBacking = alpha_to_coverage_enabled
+    }
 
-    open fun isRasterizationEnabled(): Boolean = true
+    private var _isAlphaToOneEnabledBacking: Boolean = false
 
-    open fun setRasterizationEnabled(rasterization_enabled: Boolean) {}
+    open fun isAlphaToOneEnabled(): Boolean = _isAlphaToOneEnabledBacking
 
-    open fun maxVertexAmplificationCount(): NSUInteger = 1uL
+    open fun setAlphaToOneEnabled(alpha_to_one_enabled: Boolean) {
+        _isAlphaToOneEnabledBacking = alpha_to_one_enabled
+    }
 
-    open fun setMaxVertexAmplificationCount(max_vertex_amplification_count: NSUInteger) {}
+    private var _isRasterizationEnabledBacking: Boolean = true
+
+    open fun isRasterizationEnabled(): Boolean = _isRasterizationEnabledBacking
+
+    open fun setRasterizationEnabled(rasterization_enabled: Boolean) {
+        _isRasterizationEnabledBacking = rasterization_enabled
+    }
+
+    private var _maxVertexAmplificationCountBacking: NSUInteger = 1uL
+
+    open fun maxVertexAmplificationCount(): NSUInteger = _maxVertexAmplificationCountBacking
+
+    open fun setMaxVertexAmplificationCount(max_vertex_amplification_count: NSUInteger) {
+        _maxVertexAmplificationCountBacking = max_vertex_amplification_count
+    }
 
     open fun colorAttachments(): MTLRenderPipelineColorAttachmentDescriptorArray =
         MTLRenderPipelineColorAttachmentDescriptorArray()
 
-    open fun depthAttachmentPixelFormat(): MTLPixelFormat = MTLPixelFormat.Invalid
+    private var _depthAttachmentPixelFormatBacking: MTLPixelFormat = MTLPixelFormat.Invalid
 
-    open fun setDepthAttachmentPixelFormat(depth_attachment_pixel_format: MTLPixelFormat) {}
+    open fun depthAttachmentPixelFormat(): MTLPixelFormat = _depthAttachmentPixelFormatBacking
 
-    open fun stencilAttachmentPixelFormat(): MTLPixelFormat = MTLPixelFormat.Invalid
+    open fun setDepthAttachmentPixelFormat(depth_attachment_pixel_format: MTLPixelFormat) {
+        _depthAttachmentPixelFormatBacking = depth_attachment_pixel_format
+    }
 
-    open fun setStencilAttachmentPixelFormat(stencil_attachment_pixel_format: MTLPixelFormat) {}
+    private var _stencilAttachmentPixelFormatBacking: MTLPixelFormat = MTLPixelFormat.Invalid
 
-    open fun supportIndirectCommandBuffers(): Boolean = false
+    open fun stencilAttachmentPixelFormat(): MTLPixelFormat = _stencilAttachmentPixelFormatBacking
 
-    open fun setSupportIndirectCommandBuffers(support_indirect_command_buffers: Boolean) {}
+    open fun setStencilAttachmentPixelFormat(stencil_attachment_pixel_format: MTLPixelFormat) {
+        _stencilAttachmentPixelFormatBacking = stencil_attachment_pixel_format
+    }
 
-    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = null
+    private var _supportIndirectCommandBuffersBacking: Boolean = false
 
-    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {}
+    open fun supportIndirectCommandBuffers(): Boolean = _supportIndirectCommandBuffersBacking
 
-    open fun objectLinkedFunctions(): MTLLinkedFunctions = MTLLinkedFunctions()
+    open fun setSupportIndirectCommandBuffers(support_indirect_command_buffers: Boolean) {
+        _supportIndirectCommandBuffersBacking = support_indirect_command_buffers
+    }
 
-    open fun setObjectLinkedFunctions(object_linked_functions: MTLLinkedFunctions?) {}
+    private var _binaryArchivesBacking: NSArray<MTLBinaryArchive>? = null
 
-    open fun meshLinkedFunctions(): MTLLinkedFunctions = MTLLinkedFunctions()
+    open fun binaryArchives(): NSArray<MTLBinaryArchive>? = _binaryArchivesBacking
 
-    open fun setMeshLinkedFunctions(mesh_linked_functions: MTLLinkedFunctions?) {}
+    open fun setBinaryArchives(binary_archives: NSArray<MTLBinaryArchive>?) {
+        _binaryArchivesBacking = binary_archives
+    }
 
-    open fun fragmentLinkedFunctions(): MTLLinkedFunctions = MTLLinkedFunctions()
+    private var _objectLinkedFunctionsBacking: MTLLinkedFunctions = MTLLinkedFunctions()
 
-    open fun setFragmentLinkedFunctions(fragment_linked_functions: MTLLinkedFunctions?) {}
+    open fun objectLinkedFunctions(): MTLLinkedFunctions = _objectLinkedFunctionsBacking
+
+    open fun setObjectLinkedFunctions(object_linked_functions: MTLLinkedFunctions?) {
+        _objectLinkedFunctionsBacking = object_linked_functions ?: MTLLinkedFunctions()
+    }
+
+    private var _meshLinkedFunctionsBacking: MTLLinkedFunctions = MTLLinkedFunctions()
+
+    open fun meshLinkedFunctions(): MTLLinkedFunctions = _meshLinkedFunctionsBacking
+
+    open fun setMeshLinkedFunctions(mesh_linked_functions: MTLLinkedFunctions?) {
+        _meshLinkedFunctionsBacking = mesh_linked_functions ?: MTLLinkedFunctions()
+    }
+
+    private var _fragmentLinkedFunctionsBacking: MTLLinkedFunctions = MTLLinkedFunctions()
+
+    open fun fragmentLinkedFunctions(): MTLLinkedFunctions = _fragmentLinkedFunctionsBacking
+
+    open fun setFragmentLinkedFunctions(fragment_linked_functions: MTLLinkedFunctions?) {
+        _fragmentLinkedFunctionsBacking = fragment_linked_functions ?: MTLLinkedFunctions()
+    }
 
     open fun reset() {}
 
-    open fun shaderValidation(): MTLShaderValidation = MTLShaderValidation.Default
+    private var _shaderValidationBacking: MTLShaderValidation = MTLShaderValidation.Default
 
-    open fun setShaderValidation(shader_validation: MTLShaderValidation) {}
+    open fun shaderValidation(): MTLShaderValidation = _shaderValidationBacking
+
+    open fun setShaderValidation(shader_validation: MTLShaderValidation) {
+        _shaderValidationBacking = shader_validation
+    }
 
     override fun copy(): Any = this
 

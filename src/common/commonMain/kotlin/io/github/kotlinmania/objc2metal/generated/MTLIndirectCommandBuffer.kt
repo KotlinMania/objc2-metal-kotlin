@@ -55,53 +55,101 @@ open class MTLIndirectCommandBufferDescriptor :
     NSObjectProtocol {
     typealias Result = MTLIndirectCommandBufferDescriptor
 
-    open fun commandTypes(): MTLIndirectCommandType = MTLIndirectCommandType(0uL)
+    private var _commandTypesBacking: MTLIndirectCommandType = MTLIndirectCommandType(0uL)
 
-    open fun setCommandTypes(command_types: MTLIndirectCommandType) {}
+    open fun commandTypes(): MTLIndirectCommandType = _commandTypesBacking
 
-    open fun inheritPipelineState(): Boolean = false
+    open fun setCommandTypes(command_types: MTLIndirectCommandType) {
+        _commandTypesBacking = command_types
+    }
 
-    open fun setInheritPipelineState(inherit_pipeline_state: Boolean) {}
+    private var _inheritPipelineStateBacking: Boolean = false
 
-    open fun inheritBuffers(): Boolean = false
+    open fun inheritPipelineState(): Boolean = _inheritPipelineStateBacking
 
-    open fun setInheritBuffers(inherit_buffers: Boolean) {}
+    open fun setInheritPipelineState(inherit_pipeline_state: Boolean) {
+        _inheritPipelineStateBacking = inherit_pipeline_state
+    }
 
-    open fun maxVertexBufferBindCount(): NSUInteger = 0uL
+    private var _inheritBuffersBacking: Boolean = false
 
-    open fun setMaxVertexBufferBindCount(max_vertex_buffer_bind_count: NSUInteger) {}
+    open fun inheritBuffers(): Boolean = _inheritBuffersBacking
 
-    open fun maxFragmentBufferBindCount(): NSUInteger = 0uL
+    open fun setInheritBuffers(inherit_buffers: Boolean) {
+        _inheritBuffersBacking = inherit_buffers
+    }
 
-    open fun setMaxFragmentBufferBindCount(max_fragment_buffer_bind_count: NSUInteger) {}
+    private var _maxVertexBufferBindCountBacking: NSUInteger = 0uL
 
-    open fun maxKernelBufferBindCount(): NSUInteger = 0uL
+    open fun maxVertexBufferBindCount(): NSUInteger = _maxVertexBufferBindCountBacking
 
-    open fun setMaxKernelBufferBindCount(max_kernel_buffer_bind_count: NSUInteger) {}
+    open fun setMaxVertexBufferBindCount(max_vertex_buffer_bind_count: NSUInteger) {
+        _maxVertexBufferBindCountBacking = max_vertex_buffer_bind_count
+    }
 
-    open fun maxKernelThreadgroupMemoryBindCount(): NSUInteger = 31uL
+    private var _maxFragmentBufferBindCountBacking: NSUInteger = 0uL
 
-    open fun setMaxKernelThreadgroupMemoryBindCount(max_kernel_threadgroup_memory_bind_count: NSUInteger) {}
+    open fun maxFragmentBufferBindCount(): NSUInteger = _maxFragmentBufferBindCountBacking
 
-    open fun maxObjectBufferBindCount(): NSUInteger = 0uL
+    open fun setMaxFragmentBufferBindCount(max_fragment_buffer_bind_count: NSUInteger) {
+        _maxFragmentBufferBindCountBacking = max_fragment_buffer_bind_count
+    }
 
-    open fun setMaxObjectBufferBindCount(max_object_buffer_bind_count: NSUInteger) {}
+    private var _maxKernelBufferBindCountBacking: NSUInteger = 0uL
 
-    open fun maxMeshBufferBindCount(): NSUInteger = 0uL
+    open fun maxKernelBufferBindCount(): NSUInteger = _maxKernelBufferBindCountBacking
 
-    open fun setMaxMeshBufferBindCount(max_mesh_buffer_bind_count: NSUInteger) {}
+    open fun setMaxKernelBufferBindCount(max_kernel_buffer_bind_count: NSUInteger) {
+        _maxKernelBufferBindCountBacking = max_kernel_buffer_bind_count
+    }
 
-    open fun maxObjectThreadgroupMemoryBindCount(): NSUInteger = 0uL
+    private var _maxKernelThreadgroupMemoryBindCountBacking: NSUInteger = 31uL
 
-    open fun setMaxObjectThreadgroupMemoryBindCount(max_object_threadgroup_memory_bind_count: NSUInteger) {}
+    open fun maxKernelThreadgroupMemoryBindCount(): NSUInteger = _maxKernelThreadgroupMemoryBindCountBacking
 
-    open fun supportRayTracing(): Boolean = false
+    open fun setMaxKernelThreadgroupMemoryBindCount(max_kernel_threadgroup_memory_bind_count: NSUInteger) {
+        _maxKernelThreadgroupMemoryBindCountBacking = max_kernel_threadgroup_memory_bind_count
+    }
 
-    open fun setSupportRayTracing(support_ray_tracing: Boolean) {}
+    private var _maxObjectBufferBindCountBacking: NSUInteger = 0uL
 
-    open fun supportDynamicAttributeStride(): Boolean = false
+    open fun maxObjectBufferBindCount(): NSUInteger = _maxObjectBufferBindCountBacking
 
-    open fun setSupportDynamicAttributeStride(support_dynamic_attribute_stride: Boolean) {}
+    open fun setMaxObjectBufferBindCount(max_object_buffer_bind_count: NSUInteger) {
+        _maxObjectBufferBindCountBacking = max_object_buffer_bind_count
+    }
+
+    private var _maxMeshBufferBindCountBacking: NSUInteger = 0uL
+
+    open fun maxMeshBufferBindCount(): NSUInteger = _maxMeshBufferBindCountBacking
+
+    open fun setMaxMeshBufferBindCount(max_mesh_buffer_bind_count: NSUInteger) {
+        _maxMeshBufferBindCountBacking = max_mesh_buffer_bind_count
+    }
+
+    private var _maxObjectThreadgroupMemoryBindCountBacking: NSUInteger = 0uL
+
+    open fun maxObjectThreadgroupMemoryBindCount(): NSUInteger = _maxObjectThreadgroupMemoryBindCountBacking
+
+    open fun setMaxObjectThreadgroupMemoryBindCount(max_object_threadgroup_memory_bind_count: NSUInteger) {
+        _maxObjectThreadgroupMemoryBindCountBacking = max_object_threadgroup_memory_bind_count
+    }
+
+    private var _supportRayTracingBacking: Boolean = false
+
+    open fun supportRayTracing(): Boolean = _supportRayTracingBacking
+
+    open fun setSupportRayTracing(support_ray_tracing: Boolean) {
+        _supportRayTracingBacking = support_ray_tracing
+    }
+
+    private var _supportDynamicAttributeStrideBacking: Boolean = false
+
+    open fun supportDynamicAttributeStride(): Boolean = _supportDynamicAttributeStrideBacking
+
+    open fun setSupportDynamicAttributeStride(support_dynamic_attribute_stride: Boolean) {
+        _supportDynamicAttributeStrideBacking = support_dynamic_attribute_stride
+    }
 
     override fun copy(): Any = this
 

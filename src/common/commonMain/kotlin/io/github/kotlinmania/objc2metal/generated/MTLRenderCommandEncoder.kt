@@ -2,6 +2,7 @@
 package io.github.kotlinmania.objc2metal.generated
 
 import io.github.kotlinmania.objc2foundation.NSUInteger
+import io.github.kotlinmania.rustlang.core.ptr.nonnull.NonNull
 
 /**
  * Geometric primitive types for drawing commands.
@@ -234,6 +235,12 @@ interface MTLRenderCommandEncoder : MTLCommandEncoder {
     fun setViewport(viewport: MTLViewport)
 
     fun setViewports(viewports: List<MTLViewport>)
+
+    fun setViewportsCount(viewports: NonNull, count: NSUInteger) {
+        if (count > 0uL && viewports.asPtr().rawAddress != 0L) {
+            setViewports(emptyList())
+        }
+    }
 
     fun setCullMode(cullMode: MTLCullMode)
 
