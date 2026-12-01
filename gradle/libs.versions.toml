@@ -30,7 +30,7 @@ kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-c
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
 collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "collectionsImmutable" }
 kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-runtime", version.ref = "kotlinxBenchmark" }
-objc2-foundation = { module = "io.github.kotlinmania:objc2-foundation-kotlin", version = "0.1.0" }
+objc2-foundation = { module = "io.github.kotlinmania:objc2-foundation-kotlin", version = "0.3.2" }
 bitflags = { module = "io.github.kotlinmania:bitflags-kotlin", version = "0.1.1" }
 
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
